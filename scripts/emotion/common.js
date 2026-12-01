@@ -21,7 +21,6 @@ export function registerSettings() {
   });
 }
 
-/** Augment effect rows on the actor's active augments, by name and polarity. */
 export function hasAugmentEffect(actor, name, mode = "positive") {
   for (const item of actor?.items ?? []) {
     if (item.type !== "augment" || !itemIsLoadoutActive(item, actor)) continue;
@@ -36,7 +35,7 @@ export function emotionActive(combat = game.combat) {
   return !!combat?.started && !combat.getFlag(MODULE_ID, "noEmotion");
 }
 
-/** Who builds Emotion: the world setting, minus anyone carrying Impassioned as a penalty. */
+// Impassioned taken as a penalty means no Emotion at all.
 export function canHaveEmotion(actor) {
   if (!actor) return false;
   if (hasAugmentEffect(actor, "Impassioned", "negative")) return false;
@@ -44,7 +43,7 @@ export function canHaveEmotion(actor) {
   return true;
 }
 
-export const getEmotion = (actor) => actor?.getStatusStacks?.(EMOTION) ?? 0;
+export const getEmotion = (actor) => actor?.getStatusStacks(EMOTION) ?? 0;
 
 // Combat state lives in the system's Easy Effects flags: the system routes their writes through the GM
 // (its actor-update route drops other modules' flags), and scripts can read them as self.flag.emotion_*.
@@ -56,7 +55,6 @@ export async function eePatch(actor, set = {}, unset = []) {
   await runEEMetaPatch(actor, { set: Object.fromEntries(changed), unset: gone });
 }
 
-/** The actor's current Dispositions, as stored by setDisposition. */
 export function dispositionState(actor) {
   const primary = eeGet(actor, "emotion_disposition");
   if (!primary) return null;
@@ -69,23 +67,17 @@ export function dispositionState(actor) {
   };
 }
 
-export function holdsDisposition(actor, name) {
-  const s = dispositionState(actor);
-  return !!s && (s.primary === name || s.secondary === name);
-}
+export const holds = (state, name) => !!state && (state.primary === name || state.secondary === name);
 
-/**
- * Changes Emotion (never below 0) and posts it with the system's own damage-taken message.
- * @returns {Promise<number>} the change actually applied
- */
+export const isMarked = (actor) => MARKS.some((m) => (actor?.getStatusStacks(m) ?? 0) > 0);
+
 export async function changeEmotion(actor, delta, reasons, { announceZero = false } = {}) {
-  if (!actor) return 0;
+  if (!actor) return;
   const before = getEmotion(actor);
   const applied = Math.max(-before, delta);
   if (applied > 0) await runAsOwnerOrGM(actor, "addStatusStacks", { statusName: EMOTION, amount: applied });
   if (applied < 0) await runAsOwnerOrGM(actor, "removeStatusStacks", { statusName: EMOTION, amount: -applied });
   if (applied || announceZero) await postEmotionMessage(actor, applied, reasons);
-  return applied;
 }
 
 export async function postEmotionMessage(actor, applied, reasons) {
@@ -100,7 +92,7 @@ export async function postEmotionMessage(actor, applied, reasons) {
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, flags: { [MODULE_ID]: { emotion: true } } });
 }
 
-/** Per-round counters on the actor (ignored losses, free conversions); reset when the round changes. */
+// Ignored losses and free conversions count per round.
 export function roundCounters(actor) {
   const round = game.combat?.round ?? 0;
   if (eeGet(actor, "emotion_round") !== round) return { round, ignored: 0, conversions: 0 };
@@ -114,6 +106,7 @@ export async function setRoundCounters(actor, c) {
 export const EMOTION_FLAGS = [
   "emotion_disposition", "emotion_secondary", "emotion_tenacious", "emotion_bond", "emotion_rolled",
   "emotion_round", "emotion_ignored", "emotion_conversions", "emotion_level_uses", "emotion_onesided", "emotion_impassioned", "emotion_spent",
+  "emotion_last_target", "emotion_loss_taken", "emotion_gloomy_loss", "emotion_skill_used",
 ];
 
 export const actionCount = (actor) => Math.max(1, Number(actor?.system?.attributes?.actions?.max ?? 1) || 1);

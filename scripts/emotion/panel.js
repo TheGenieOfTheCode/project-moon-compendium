@@ -1,11 +1,10 @@
 import { promptChoiceDialog } from "/systems/projectmoonttrpg/module/easy-effects/choice-dialog.js";
 import { pickAlly } from "../ally-picker.js";
 import {
-  DISPOSITIONS, EMOTION, EMOTION_ICON, actionCount, canHaveEmotion, changeEmotion, dispositionState, eeGet, emotionActive,
-  getEmotion, hasAugmentEffect, isImpassioned, roundCounters, setRoundCounters, t,
+  DISPOSITIONS, EMOTION, EMOTION_ICON, actionCount, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive,
+  getEmotion, hasAugmentEffect, holds, isImpassioned, roundCounters, setRoundCounters, t,
 } from "./common.js";
 import { setDisposition } from "./dispositions.js";
-import { lastClash } from "./engine.js";
 
 // Gains the system can't see, per Disposition: [key, amount, refunds a clash loss].
 const MANUAL_GAINS = {
@@ -37,7 +36,6 @@ export function refreshPanels(actor) {
   if (panel?.rendered) panel.render();
 }
 
-/** The owner picks a new Disposition (Mood Swing, Mercurial). */
 export async function changeDisposition(actor, why) {
   const s = dispositionState(actor);
   const choices = DISPOSITIONS.filter((d) => d !== s?.primary).map((d) => ({ id: d, label: d }));
@@ -93,7 +91,7 @@ class EmotionPanel extends foundry.applications.api.ApplicationV2 {
     }
     const disp = s ? `${s.primary}${s.secondary ? ` / ${s.secondary}` : ""}` : t("None");
     const extra = [];
-    if (s && (s.primary === "Tenacious" || s.secondary === "Tenacious")) extra.push(t(s.tenacious === "below" ? "BelowHalf" : "AboveHalf"));
+    if (holds(s, "Tenacious")) extra.push(t(s.tenacious === "below" ? "BelowHalf" : "AboveHalf"));
     if (s?.bond) extra.push(t("BondWith", { name: fromUuidSync(s.bond)?.name ?? "?" }));
     lines.push(`<div class="pmc-row"><span class="pmc-k">${t("Disposition")}</span><span>${disp}${isImpassioned(actor) ? `<span class="pmc-badge">${t("Impassioned")}</span>` : ""}</span></div>`);
     if (extra.length) lines.push(`<div class="pmc-row"><span class="pmc-k"></span><span class="pmc-sub">${extra.join(", ")}</span></div>`);
@@ -101,11 +99,11 @@ class EmotionPanel extends foundry.applications.api.ApplicationV2 {
 
     const gains = [];
     for (const name of [s?.primary, s?.secondary].filter(Boolean)) {
-      for (const [key, amount] of MANUAL_GAINS[name] ?? []) {
-        gains.push(`<button type="button" data-action="gain" data-key="${key}" data-amount="${amount}" ${owner ? "" : "disabled"}>${t(`Gain.${key}`)} <span class="tag">+${amount}</span></button>`);
+      for (const [key, amount, refunds] of MANUAL_GAINS[name] ?? []) {
+        gains.push(`<button type="button" data-action="gain" data-key="${key}" data-amount="${amount}" ${refunds ? "data-refunds" : ""} ${owner ? "" : "disabled"}>${t(`Gain.${key}`)} <span class="tag">+${amount}</span></button>`);
       }
     }
-    if (s && (s.primary === "Anxious") && isImpassioned(actor)) {
+    if (s?.primary === "Anxious" && isImpassioned(actor)) {
       const c = roundCounters(actor);
       gains.push(`<div class="pmc-row"><span class="pmc-k">${t("FreeConversions")}</span><span>${Math.max(0, actionCount(actor) - c.conversions)} / ${actionCount(actor)}</span></div>`);
     }
@@ -122,7 +120,7 @@ class EmotionPanel extends foundry.applications.api.ApplicationV2 {
   _replaceHTML(result, content) { content.innerHTML = result; }
 
   _onClose(options) {
-    super._onClose?.(options);
+    super._onClose(options);
     panels.delete(this.actor.uuid);
   }
 
@@ -137,11 +135,9 @@ class EmotionPanel extends foundry.applications.api.ApplicationV2 {
     let amount = Number(target.dataset.amount) || 0;
     const reasons = [t(`GainReason.${key}`)];
     // Anxious' converted block and Vengeful's free attack don't cost Emotion: give back the clash loss.
-    const refunds = Object.values(MANUAL_GAINS).flat().some(([k, , refund]) => k === key && refund);
-    const last = lastClash.get(actor.uuid);
-    if (refunds && last?.lossTaken) {
+    if ("refunds" in target.dataset && eeGet(actor, "emotion_loss_taken")) {
       amount += 1;
-      last.lossTaken = false;
+      await eePatch(actor, { emotion_loss_taken: 0 });
       reasons.push(t("LossRefunded"));
     }
     if (key === "ConvertedBlock" && isImpassioned(actor)) {

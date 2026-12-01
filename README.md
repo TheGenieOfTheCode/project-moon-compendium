@@ -5,7 +5,7 @@ built with the system's own Easy Effects, so it behaves like the official items 
 
 ## Install
 
-In Foundry, open **Add-on Modules → Install Module** and paste this into **Manifest URL**:
+In Foundry, open **Add-on Modules**, then **Install Module**, and paste this into **Manifest URL**:
 
 ```
 https://github.com/TheGenieOfTheCode/project-moon-compendium/releases/latest/download/module.json

@@ -7,7 +7,6 @@
 }
 .application.PMTTRPG-dialog .window-content { color-scheme: dark; }
 
-/* Dispositions window */
 .pmc-dispositions { width: 100%; border-collapse: collapse; font-size: 13px; }
 .pmc-dispositions th { text-align: left; font-family: "Metamorphous", serif; color: #e8c57a; font-weight: normal; padding: 4px 6px; border-bottom: 1px solid rgba(243, 194, 103, .35); }
 .pmc-dispositions td { padding: 5px 6px; border-bottom: 1px solid rgba(243, 194, 103, .12); vertical-align: middle; }
@@ -17,16 +16,16 @@
 .pmc-dispositions td:nth-child(5) select { width: 120px !important; min-width: 0 !important; flex: none !important; }
 .pmc-dispositions .pmc-choice label { margin-right: 6px; white-space: nowrap; }
 .pmc-dispositions .pmc-owner { font-size: 11px; opacity: .7; }
+.pmc-dispositions img { border: 0; border-radius: 4px; }
+.pmc-dispo-list { margin: 4px 0 0; padding-left: 1.1em; }
 .pmc-dispositions [hidden] { display: none !important; }
 .pmc-badge { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; border: 1px solid rgba(243, 194, 103, .55); color: #e8c57a; margin-left: 6px; vertical-align: middle; }
 
-/* Emotion section on the sheet's Combat tab */
 .pmc-emotion-section .pmc-emotion-inline { display: flex; gap: 6px; align-items: center; margin-left: auto; }
 .pmc-emotion-section .pmc-emotion-label { opacity: .75; font-size: 12px; white-space: nowrap; }
 .pmc-emotion-section .pmc-open-panel img { width: 16px; height: 16px; border: 0; vertical-align: middle; }
 .pmc-emotion-section [hidden] { display: none !important; }
 
-/* Emotion panel */
 .pmc-emotion-panel .pmc-panel-body { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 .pmc-emotion-panel .pmc-count { display: flex; align-items: center; justify-content: space-between; }
 .pmc-emotion-panel .pmc-count button { width: 34px; flex: none; }
@@ -40,22 +39,20 @@
 .pmc-emotion-panel .pmc-actions { display: flex; gap: 6px; margin-top: 4px; }
 .pmc-emotion-panel .pmc-note { font-size: 12px; opacity: .75; margin: 4px 0 0; }
 
-/* Token HUD button */
 #token-hud .pmc-hud-emotion { position: relative; }
 #token-hud .pmc-hud-emotion img { width: 28px; height: 28px; border: 0; }
 #token-hud .pmc-hud-emotion .pmc-hud-count { position: absolute; right: 1px; bottom: 0; font-size: 11px; font-weight: bold; color: #f5c15a; text-shadow: 0 0 3px #000; }
 
-/* Techniques section in the system's skill and Retaliate dialogs */
-.pmc-techniques { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(243, 194, 103, .3); }
+/* width 0 + min-width 100%: long Technique text wraps inside the system's dialog instead of widening it. */
+.pmc-techniques { width: 0; min-width: 100%; box-sizing: border-box; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(243, 194, 103, .3); }
 .pmc-techniques .pmc-tech-title { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px; border: 0; font-family: "Metamorphous", serif; font-size: 17px !important; color: #e8c57a; }
 .pmc-techniques .pmc-have { display: flex; align-items: center; gap: 6px; font-family: "Alegreya", serif; font-size: 13px; color: inherit; }
 .pmc-techniques .pmc-have img { width: 20px; height: 20px; border: 0; }
 .pmc-techniques .pmc-tech-list { max-height: 300px; overflow-y: auto; }
-.pmc-techniques .pmc-actions-list .pmc-tech-list,
 .pmc-actions-list .pmc-tech-list { max-height: none; }
 .pmc-techniques .pmc-tech-row .ammo-choice__header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .pmc-techniques .pmc-tech-row .pmc-cost { margin-left: auto; }
-.pmc-techniques .pmc-tech-text { font-size: 11px; opacity: .8; margin-top: 2px; }
+.pmc-techniques .pmc-tech-text { font-size: 11px; opacity: .8; margin-top: 2px; overflow-wrap: anywhere; }
 .pmc-techniques .pmc-tech-row.pmc-on { outline: 1px solid rgba(245, 193, 90, .55); background: rgba(245, 193, 90, .12); }
 .pmc-techniques .pmc-tech-row.pmc-off { opacity: .42; }
 .pmc-techniques .pmc-step { display: inline-flex; align-items: center; gap: 2px; }
@@ -63,6 +60,3 @@
 .pmc-techniques .pmc-step .pmc-n { min-width: 14px; text-align: center; }
 .pmc-techniques .pmc-total { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; }
 .pmc-techniques .pmc-total b { color: #e8c57a; }
-/* Don't let long Technique text widen the system's dialog: take its width, wrap inside it. */
-.pmc-techniques { width: 0; min-width: 100%; box-sizing: border-box; }
-.pmc-techniques .pmc-tech-text { overflow-wrap: anywhere; }

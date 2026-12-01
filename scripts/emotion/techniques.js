@@ -1,8 +1,8 @@
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
 import { stampEffectEasyEffects } from "/systems/projectmoonttrpg/module/easy-effects/sync-from-effects.js";
 import {
-  EMOTION_ICON, MARKS, MODULE_ID, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive, getEmotion,
-  hasAugmentEffect, isImpassioned, postEmotionMessage, t,
+  EMOTION_ICON, MODULE_ID, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive, getEmotion,
+  hasAugmentEffect, isImpassioned, isMarked, postEmotionMessage, t,
 } from "./common.js";
 import { emotionLevelCost, changeDisposition } from "./panel.js";
 import { shove } from "./shove.js";
@@ -38,14 +38,37 @@ function findActorByItemIds(ids) {
   return pool.find((a) => a && wanted.some((id) => a.items.has(id))) ?? null;
 }
 
-/** Focused (Impassioned) against a Marked target: -1 per unique Technique, total never below 1. */
+// Focused (Impassioned) against a Marked target: -1 per unique Technique; the caller keeps the total at 1 or more.
 function focusedDiscount(actor, targetActor, count) {
-  const s = dispositionState(actor);
-  if (!count || s?.primary !== "Focused" || !isImpassioned(actor) || !targetActor) return 0;
-  return MARKS.some((m) => targetActor.getStatusStacks(m) > 0) ? count : 0;
+  if (!count || dispositionState(actor)?.primary !== "Focused" || !isImpassioned(actor)) return 0;
+  return isMarked(targetActor) ? count : 0;
 }
 
-// ── The section in the system's dialogs ─────────────────────────────────────
+const stepperHtml = () => `<span class="pmc-step"><button type="button" data-step="-1" aria-label="${t("Fewer")}">−</button><span class="pmc-n">1</span><button type="button" data-step="1" aria-label="${t("More")}">+</button></span>`;
+
+// On a 1080p screen the Retaliate dialog plus the list is taller than the window and Confirm drops off the bottom.
+function keepOnScreen(app, list) {
+  // The system caps its dialogs with a max-height, and the content past it is hidden, not scrolled.
+  const room = Math.min(window.innerHeight - 16, parseFloat(getComputedStyle(app.element).maxHeight) || Infinity);
+  const content = app.element.querySelector(".window-content");
+  const needed = () => app.element.getBoundingClientRect().height + content.scrollHeight - content.clientHeight;
+  if (needed() > room) list.style.maxHeight = `${Math.max(120, list.getBoundingClientRect().height - (needed() - room))}px`;
+  app.setPosition({ top: Math.max(8, Math.round((window.innerHeight - Math.min(needed(), room)) / 2)), height: "auto" });
+}
+
+function bindSteppers(root, list, refresh) {
+  root.addEventListener("click", (event) => {
+    const step = event.target.closest("[data-step]");
+    if (!step) return;
+    event.preventDefault();
+    const row = step.closest(".pmc-tech-row");
+    const tech = list[Number(row.dataset.index)];
+    const nEl = row.querySelector(".pmc-n");
+    nEl.textContent = Math.min(tech.max, Math.max(1, Number(nEl.textContent) + Number(step.dataset.step)));
+    refresh();
+  });
+}
+
 async function injectSection(app, element, { actor, mode, targetActor }) {
   const list = (await techniques()).filter((tch) => !tch.actionOnly && (mode === "attack" || !tch.attackOnly));
   const have = getEmotion(actor);
@@ -59,7 +82,7 @@ async function injectSection(app, element, { actor, mode, targetActor }) {
           <div class="ammo-choice__header">
             <span class="ammo-choice__name">${tch.doc.name}</span>
             <span class="tag">${procLabel(tch)}</span>
-            ${tch.stack ? `<span class="pmc-step"><button type="button" data-step="-1" aria-label="${t("Fewer")}">−</button><span class="pmc-n">1</span><button type="button" data-step="1" aria-label="${t("More")}">+</button></span>` : ""}
+            ${tch.stack ? stepperHtml() : ""}
             <span class="tag pmc-cost"></span>
           </div>
           <div class="pmc-tech-text"></div>
@@ -89,31 +112,22 @@ async function injectSection(app, element, { actor, mode, targetActor }) {
     section.dataset.total = total;
   };
   section.addEventListener("change", refresh);
-  section.addEventListener("click", (event) => {
-    const step = event.target.closest("[data-step]");
-    if (!step) return;
-    event.preventDefault();
-    const row = step.closest(".pmc-tech-row");
-    const tech = list[Number(row.dataset.index)];
-    const nEl = row.querySelector(".pmc-n");
-    nEl.textContent = Math.min(tech.max, Math.max(1, Number(nEl.textContent) + Number(step.dataset.step)));
-    refresh();
-  });
+  bindSteppers(section, list, refresh);
   refresh();
   // The system's dialog is sized for its own list; the Technique rows need a little more room.
   const width = app.element.getBoundingClientRect().width;
   app.setPosition(width < 520 ? { width: 520, height: "auto" } : { height: "auto" });
+  keepOnScreen(app, section.querySelector(".pmc-tech-list"));
 
   // Read the picks before the system's own button handler closes the dialog.
   element.addEventListener("click", (event) => {
     const btn = event.target.closest("button[data-action]");
-    if (!btn || !["confirm", "ok", "roll", "submit"].includes(btn.dataset.action) && btn.type !== "submit") return;
+    if (!btn || (!["confirm", "ok", "roll", "submit"].includes(btn.dataset.action) && btn.type !== "submit")) return;
     const picks = state().filter((s) => s.on).map((s) => ({ tech: s.tech, n: s.tech.stack ? s.n : 1 }));
     if (picks.length) void declare(actor, picks, Number(section.dataset.total) || 0, { mode });
   }, true);
 }
 
-/** Pays for the picks and arms them for the coming clash. */
 async function declare(actor, picks, total, { mode }) {
   if (total > getEmotion(actor)) return ui.notifications.warn(t("NotEnough"));
   const names = picks.map((p) => (p.tech.stack ? `${p.tech.doc.name} ×${p.n}` : p.tech.doc.name));
@@ -161,9 +175,9 @@ async function emotionLevel(actor, { asAction = false } = {}) {
 
 async function onClashResolved({ winner, attacker, defender } = {}) {
   for (const actor of [attacker, defender].filter(Boolean)) {
-    const ids = actor.items.filter((i) => i.type === "status" && i.flags?.[MODULE_ID]?.runtimeTechnique).map((i) => i.id);
-    if (ids.length && actor.isOwner) await actor.deleteEmbeddedDocuments("Item", ids);
-    else if (ids.length) for (const i of actor.items.filter((x) => x.flags?.[MODULE_ID]?.runtimeTechnique)) await runAsOwnerOrGM(actor, "setStatusStacks", { statusName: i.name, amount: 0 });
+    const armed = actor.items.filter((i) => i.type === "status" && i.flags?.[MODULE_ID]?.runtimeTechnique);
+    if (armed.length && actor.isOwner) await actor.deleteEmbeddedDocuments("Item", armed.map((i) => i.id));
+    else for (const i of armed) await runAsOwnerOrGM(actor, "setStatusStacks", { statusName: i.name, amount: 0 });
     const spent = eeGet(actor, "emotion_spent") ?? 0;
     if (spent) await eePatch(actor, {}, ["emotion_spent"]);
     // Tenacious (Impassioned): a successful Technique use regens 3 HP per Emotion spent.
@@ -174,7 +188,6 @@ async function onClashResolved({ winner, attacker, defender } = {}) {
   }
 }
 
-// ── Use Technique as an Action ──────────────────────────────────────────────
 async function useAsAction(actor) {
   if (!actor?.isOwner || !emotionActive() || !canHaveEmotion(actor)) return;
   const list = (await techniques()).filter((tch) => tch.onAction);
@@ -185,7 +198,7 @@ async function useAsAction(actor) {
       <input type="radio" name="pmcAction" value="${i}">
       <div class="ammo-choice__content">
         <div class="ammo-choice__header"><span class="ammo-choice__name">${tch.doc.name}</span>
-          ${tch.stack ? `<span class="pmc-step"><button type="button" data-step="-1" aria-label="${t("Fewer")}">−</button><span class="pmc-n">1</span><button type="button" data-step="1" aria-label="${t("More")}">+</button></span>` : ""}
+          ${tch.stack ? stepperHtml() : ""}
           <span class="tag pmc-cost"></span></div>
         <div class="pmc-tech-text"></div>
       </div></label>`).join("") + (meditation ? `
@@ -193,7 +206,7 @@ async function useAsAction(actor) {
       <input type="radio" name="pmcAction" value="meditation">
       <div class="ammo-choice__content"><div class="ammo-choice__header"><span class="ammo-choice__name">Meditation</span><span class="tag pmc-cost">0</span></div>
         <div class="pmc-tech-text">${t("MeditationText")}</div></div></label>` : "");
-  const content = `<div class="pmc-techniques pmc-actions-list"><h4 class="pmc-tech-title"><span>${t("AsAction")}</span><span class="pmc-have"><img src="${EMOTION_ICON}" alt=""> ${t("EmotionCount", { n: have })}</span></h4>
+  const content = `<div class="weapon-ammo-dialog pmc-techniques pmc-actions-list"><h4 class="pmc-tech-title"><span>${t("AsAction")}</span><span class="pmc-have"><img src="${EMOTION_ICON}" alt=""> ${t("EmotionCount", { n: have })}</span></h4>
     <div class="ammo-choice-list pmc-tech-list">${rows}</div><div class="pmc-total"><span>${t("UsesAction")}</span></div></div>`;
 
   const onPick = async (pick) => {
@@ -248,17 +261,9 @@ async function useAsAction(actor) {
     el.querySelectorAll(".pmc-tech-row").forEach((r) => r.classList.toggle("pmc-on", r.querySelector("input").checked));
   };
   el.addEventListener("change", refresh);
-  el.addEventListener("click", (event) => {
-    const step = event.target.closest("[data-step]");
-    if (!step) return;
-    event.preventDefault();
-    const row = step.closest(".pmc-tech-row");
-    const tech = list[Number(row.dataset.index)];
-    const nEl = row.querySelector(".pmc-n");
-    nEl.textContent = Math.min(tech.max, Math.max(1, Number(nEl.textContent) + Number(step.dataset.step)));
-    refresh();
-  });
+  bindSteppers(el, list, refresh);
   refresh();
+  keepOnScreen(dialog, el.querySelector(".pmc-tech-list"));
 }
 
 export function registerTechniques() {

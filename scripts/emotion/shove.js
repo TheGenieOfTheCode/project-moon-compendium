@@ -10,7 +10,6 @@ export function registerShoveSocket() {
   });
 }
 
-/** Pushes the target straight away from the pusher, one square at a time, stopping at walls and tokens. */
 export async function shove(pusher, target, n) {
   const from = pusher?.getActiveTokens()[0];
   const tok = target?.getActiveTokens()[0];

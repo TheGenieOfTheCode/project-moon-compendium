@@ -1,16 +1,11 @@
 import { pickAlly, sideOf } from "../ally-picker.js";
 import {
-  MARKS, actionCount, canHaveEmotion, changeEmotion, dispositionState, eePatch, emotionActive, isImpassioned, roundCounters,
-  setRoundCounters, t,
+  actionCount, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive, getEmotion, holds, isImpassioned, isMarked,
+  roundCounters, t,
 } from "./common.js";
 
-// Who each attacker last went for (Possessive), and how each actor's last clash went (refunds, takedowns).
-const lastTarget = new Map();
-export const lastClash = new Map();
-// Victim uuid -> hit about to land, so the update that follows can tell a stagger or takedown.
+// Victim uuid to the hit about to land, so the update that follows can tell a stagger or takedown.
 const pendingHits = new Map();
-
-const isMarked = (actor) => MARKS.some((m) => (actor?.getStatusStacks?.(m) ?? 0) > 0);
 
 export function registerEngine() {
   Hooks.on("pmttrpg.clashResolved", (payload) => { void onClashResolved(payload); });
@@ -34,13 +29,10 @@ export function registerEngine() {
   Hooks.on("pmttrpg.endOfRound", ({ actor } = {}) => { void onRoundEnd(actor); });
 }
 
-function clashStateFor(attacker, defender) {
-  for (const m of [...game.messages.contents].reverse()) {
-    const st = m.flags?.projectmoonttrpg?.clashState;
-    if (st && st.attackerActorId === attacker?.id && st.retaliatorActorId === defender?.id) return st;
-  }
-  return null;
-}
+const clashStateFor = (attacker, defender) => game.messages.contents.findLast((m) => {
+  const st = m.flags?.projectmoonttrpg?.clashState;
+  return !!st && st.attackerActorId === attacker?.id && st.retaliatorActorId === defender?.id;
+})?.flags.projectmoonttrpg.clashState ?? null;
 
 async function onClashResolved({ winner, loser, attacker, defender, attackerSkill, defenderSkill, retaliationType } = {}) {
   if (!emotionActive() || !winner || !loser) return;
@@ -64,15 +56,16 @@ async function onClashResolved({ winner, loser, attacker, defender, attackerSkil
       protectedUuid: protectedActor?.uuid ?? null,
     });
   }
-  if (attacker && defender) lastTarget.set(attacker.uuid, defender.uuid);
+  // Possessive reads this from the bond, which can be on another client.
+  if (attacker && defender) await eePatch(attacker, { emotion_last_target: defender.uuid });
 }
 
 async function applyClashRules(actor, c) {
   const s = dispositionState(actor);
-  const holds = (n) => s.primary === n || s.secondary === n;
   const impassioned = isImpassioned(actor);
   const counters = roundCounters(actor);
-  const ignoreCap = holds("Tenacious") || holds("Gloomy") ? actionCount(actor) : 0;
+  const ignoreCap = holds(s, "Tenacious") || holds(s, "Gloomy") ? actionCount(actor) : 0;
+  const ignoredBefore = counters.ignored;
   const reasons = [];
   let delta = 0;
   let lossTaken = false;
@@ -95,22 +88,29 @@ async function applyClashRules(actor, c) {
   } else if (c.won) {
     delta += 1;
     reasons.push(t("R.ClashWin"));
-  } else if (holds("Protective") && c.intercepted) {
+  } else if (holds(s, "Protective") && c.intercepted) {
     reasons.push(t("R.ProtectiveNoLoss"));
   } else {
     loss(t("R.ClashLose"));
   }
 
-  if (c.won && holds("Focused") && c.isAttacker && isMarked(c.opponent)) { delta += 1; reasons.push(t("R.Focused")); }
-  if (c.won && holds("Wrathful") && c.skillUsed) { delta += 1; reasons.push(t("R.Wrathful")); }
-  if (c.won && holds("Possessive") && s.bond && lastTarget.get(s.bond) === c.opponent?.uuid) { delta += 1; reasons.push(t("R.PossessiveTarget")); }
-  if (c.intercepted && holds("Protective")) { delta += 1; reasons.push(t("R.Protective")); }
-  if (c.intercepted && holds("Possessive") && c.protectedUuid && c.protectedUuid === s.bond) { delta += 1; reasons.push(t("R.PossessiveProtect")); }
-  if (!c.isAttacker && c.oneSided && holds("Masochistic")) { delta += 3; reasons.push(t("R.Masochistic")); }
+  const bond = s.bond ? fromUuidSync(s.bond) : null;
+  if (c.won && holds(s, "Focused") && c.isAttacker && isMarked(c.opponent)) { delta += 1; reasons.push(t("R.Focused")); }
+  if (c.won && holds(s, "Wrathful") && c.skillUsed) { delta += 1; reasons.push(t("R.Wrathful")); }
+  if (c.won && holds(s, "Possessive") && bond && eeGet(bond, "emotion_last_target") === c.opponent?.uuid) { delta += 1; reasons.push(t("R.PossessiveTarget")); }
+  if (c.intercepted && holds(s, "Protective")) { delta += 1; reasons.push(t("R.Protective")); }
+  if (c.intercepted && holds(s, "Possessive") && c.protectedUuid && c.protectedUuid === s.bond) { delta += 1; reasons.push(t("R.PossessiveProtect")); }
+  if (!c.isAttacker && c.oneSided && holds(s, "Masochistic")) { delta += 3; reasons.push(t("R.Masochistic")); }
 
-  lastClash.set(actor.uuid, { won: c.won, lossTaken, gloomyLoss: s.primary === "Gloomy" && c.won && lossTaken, skillUsed: c.skillUsed });
-  const ignoredNow = counters.ignored !== roundCounters(actor).ignored;
-  if (ignoredNow) await setRoundCounters(actor, counters);
+  const ignoredNow = counters.ignored !== ignoredBefore;
+  // At 0 Emotion a loss takes nothing, so there is nothing for a refund to give back.
+  const lossApplied = lossTaken && getEmotion(actor) + delta >= 0;
+  await eePatch(actor, {
+    emotion_loss_taken: lossApplied ? 1 : 0,
+    emotion_gloomy_loss: s.primary === "Gloomy" && c.won && lossApplied ? 1 : 0,
+    emotion_skill_used: c.skillUsed ? 1 : 0,
+    ...(ignoredNow ? { emotion_round: counters.round, emotion_ignored: counters.ignored, emotion_conversions: counters.conversions } : {}),
+  });
   // A loss that was ignored or prevented is worth a line even when the total doesn't move.
   await changeEmotion(actor, delta, reasons, { announceZero: ignoredNow || (!c.won && !lossTaken) });
 }
@@ -119,21 +119,19 @@ async function onTakedown(attacker, victim, kind) {
   if (!emotionActive() || !canHaveEmotion(attacker) || !dispositionState(attacker)) return;
   if (sideOf(attacker) != null && sideOf(attacker) === sideOf(victim)) return;
   const s = dispositionState(attacker);
-  const holds = (n) => s.primary === n || s.secondary === n;
   const what = t(`R.${kind}`, { name: victim.name });
 
   if (s.primary === "Gloomy") {
-    const last = lastClash.get(attacker.uuid);
-    if (last?.gloomyLoss) {
-      last.gloomyLoss = false;
+    if (eeGet(attacker, "emotion_gloomy_loss")) {
+      await eePatch(attacker, { emotion_gloomy_loss: 0 });
       await changeEmotion(attacker, 1, [what, t("R.GloomyNullify")]);
     }
     return;
   }
 
   const extras = [];
-  if (holds("Focused") && isMarked(victim)) extras.push(t("R.Focused"));
-  if (holds("Wrathful") && lastClash.get(attacker.uuid)?.skillUsed) extras.push(t("R.Wrathful"));
+  if (holds(s, "Focused") && isMarked(victim)) extras.push(t("R.Focused"));
+  if (holds(s, "Wrathful") && eeGet(attacker, "emotion_skill_used")) extras.push(t("R.Wrathful"));
 
   const recipient = (await pickAlly(attacker, { includeSelf: true, prompt: t("SharePrompt", { what }) })) ?? attacker;
   if (recipient === attacker) {
@@ -147,13 +145,13 @@ async function onTakedown(attacker, victim, kind) {
 async function onRoundEnd(actor) {
   if (!emotionActive() || !actor || !canHaveEmotion(actor)) return;
   const s = dispositionState(actor);
-  if (!s || !(s.primary === "Tenacious" || s.secondary === "Tenacious")) return;
+  if (!holds(s, "Tenacious")) return;
   const { value, max } = actor.system.attributes.hp;
   if (value <= 0) return;
   const reasons = [t("R.TenaciousRound")];
   let delta = 1;
   const above = value > max / 2;
-  if ((s.tenacious === "below" && !above) || (s.tenacious !== "below" && above)) {
+  if ((s.tenacious === "below") !== above) {
     delta += 1;
     reasons.push(t(s.tenacious === "below" ? "R.TenaciousBelow" : "R.TenaciousAbove"));
   }

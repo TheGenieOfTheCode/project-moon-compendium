@@ -1,23 +1,19 @@
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
 import { alliesOf, sideOf } from "../ally-picker.js";
 import {
-  DISPOSITIONS, EMOTION, EMOTION_FLAGS, MODULE_ID, canHaveEmotion, dispositionState, eePatch, emotionActive, hasAugmentEffect,
-  isImpassioned, t,
+  DISPOSITIONS, EMOTION, EMOTION_FLAGS, EMOTION_ICON, MODULE_ID, canHaveEmotion, dispositionState, eePatch, emotionActive, hasAugmentEffect,
+  holds, isImpassioned, t,
 } from "./common.js";
 
 const RANDOM = "Random";
 
-export function presetOf(actor) {
+function presetOf(actor) {
   const p = actor?.getFlag(MODULE_ID, "preset") ?? {};
   return { disposition: p.disposition ?? RANDOM, tenacious: p.tenacious ?? "above" };
 }
 
 const roll = () => DISPOSITIONS[Math.floor(Math.random() * DISPOSITIONS.length)];
 
-/**
- * Makes the actor's Dispositions exactly { primary, secondary }, shown as statuses.
- * @param {object} state  { primary, secondary, tenacious, bond, rolled }
- */
 export async function setDisposition(actor, state) {
   const wanted = new Set([state.primary, state.secondary].filter(Boolean));
   for (const name of DISPOSITIONS) {
@@ -45,7 +41,6 @@ export async function clearEmotion(actor) {
   await eePatch(actor, {}, EMOTION_FLAGS);
 }
 
-/** What a preset becomes when combat starts. */
 function fromPreset(actor) {
   const preset = presetOf(actor);
   const rolled = preset.disposition === RANDOM;
@@ -57,8 +52,8 @@ const firstAllyUuid = (actor) => alliesOf(actor)[0]?.uuid ?? null;
 
 function describe(actor, s) {
   const extra = [];
-  if (s.primary === "Tenacious" || s.secondary === "Tenacious") extra.push(t(s.tenacious === "below" ? "BelowHalf" : "AboveHalf"));
-  if ((s.primary === "Possessive" || s.secondary === "Possessive") && s.bond) extra.push(t("BondWith", { name: fromUuidSync(s.bond)?.name ?? "?" }));
+  if (holds(s, "Tenacious")) extra.push(t(s.tenacious === "below" ? "BelowHalf" : "AboveHalf"));
+  if (holds(s, "Possessive") && s.bond) extra.push(t("BondWith", { name: fromUuidSync(s.bond)?.name ?? "?" }));
   if (s.secondary) extra.push(t("SecondaryIs", { name: s.secondary }));
   if (s.rolled) extra.push(t("Rolled"));
   return `<li><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${s.primary}${extra.length ? ` (${extra.join(", ")})` : ""}</li>`;
@@ -67,7 +62,7 @@ function describe(actor, s) {
 async function announce(entries) {
   if (!entries.length) return;
   const content = `<section class="damage-taken"><div class="damage-taken__summary"><span class="statements"><strong>${t("DispositionsTitle")}</strong>
-    <ul style="margin:4px 0 0;padding-left:1.1em">${entries.map(([a, s]) => describe(a, s)).join("")}</ul></span></div></section>`;
+    <ul class="pmc-dispo-list">${entries.map(([a, s]) => describe(a, s)).join("")}</ul></span></div></section>`;
   await ChatMessage.create({ content, speaker: { alias: t("DispositionsTitle") }, flags: { [MODULE_ID]: { emotion: true } } });
 }
 
@@ -122,7 +117,6 @@ export function registerDispositions() {
   Hooks.on("renderPMTTRPGCharacterSheet", (app, element) => injectSheetSection(app, element));
 }
 
-// ── Combat-start window ─────────────────────────────────────────────────────
 function openDispositionWindow(combat, entries) {
   const optionList = (chosen, withRandom, withNone = false) => [
     ...(withNone ? [["", t("None")]] : []),
@@ -130,12 +124,12 @@ function openDispositionWindow(combat, entries) {
     ...(withRandom ? [[RANDOM, t("Random")]] : []),
   ].map(([v, l]) => `<option value="${v}" ${v === chosen ? "selected" : ""}>${l}</option>`).join("");
 
-  const row =([actor, s], i) => {
+  const row = ([actor, s], i) => {
     const allies = alliesOf(actor);
     const owner = game.users.find((u) => !u.isGM && actor.testUserPermission(u, "OWNER"));
     const shown = s.rolled ? RANDOM : s.primary;
     return `<tr data-index="${i}">
-      <td><img src="${actor.prototypeToken?.texture?.src ?? actor.img}" width="34" height="34" style="border:0;border-radius:4px"></td>
+      <td><img src="${actor.prototypeToken?.texture?.src ?? actor.img}" width="34" height="34" alt=""></td>
       <td>${foundry.utils.escapeHTML(actor.name)}${owner ? `<div class="pmc-owner">${foundry.utils.escapeHTML(owner.name)}</div>` : ""}</td>
       <td><select name="primary-${i}" class="pmc-primary">${optionList(shown, true)}</select></td>
       <td class="pmc-choice">
@@ -174,8 +168,7 @@ function openDispositionWindow(combat, entries) {
         next.tenacious = form.querySelector(`[name="tenacious-${i}"]:checked`)?.value ?? s.tenacious;
         const sec = form.querySelector(`[name="secondary-${i}"]`)?.value;
         next.secondary = sec && sec !== next.primary ? sec : null;
-        const possessive = next.primary === "Possessive" || next.secondary === "Possessive";
-        next.bond = possessive ? (form.querySelector(`[name="bond-${i}"]`)?.value || s.bond || firstAllyUuid(actor)) : null;
+        next.bond = holds(next, "Possessive") ? (form.querySelector(`[name="bond-${i}"]`)?.value || s.bond || firstAllyUuid(actor)) : null;
       }
       if (JSON.stringify(next) !== JSON.stringify(s)) await setDisposition(actor, next);
       final.push([actor, next]);
@@ -208,7 +201,6 @@ function openDispositionWindow(combat, entries) {
   });
 }
 
-// ── Sheet section ───────────────────────────────────────────────────────────
 function injectSheetSection(app, element) {
   const actor = app.document;
   const root = element instanceof HTMLElement ? element : element?.[0];
@@ -229,7 +221,7 @@ function injectSheetSection(app, element) {
           <option value="below" ${preset.tenacious === "below" ? "selected" : ""}>${t("BelowHalf")}</option>
         </select>
       </div>
-      <button type="button" class="initiative-roll pmc-open-panel"><img src="modules/${MODULE_ID}/icons/emotion.webp" alt=""> ${EMOTION}</button>
+      <button type="button" class="initiative-roll pmc-open-panel"><img src="${EMOTION_ICON}" alt=""> ${EMOTION}</button>
     </header>`;
   anchor.after(section);
   const save = () => actor.setFlag(MODULE_ID, "preset", {
