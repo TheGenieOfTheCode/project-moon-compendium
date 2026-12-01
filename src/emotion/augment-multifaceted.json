@@ -1,0 +1,57 @@
+{
+  "_id": "pmEmoAugMultifac",
+  "_key": "!items!pmEmoAugMultifac",
+  "name": "Multifaceted",
+  "type": "effect",
+  "folder": "pmEmoFolderAugme",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 110000,
+  "system": {
+    "name": "",
+    "description": "<p><em>The Dispositions window at combat start offers a Secondary Disposition.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules (automated by Project Moon Compendium)"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>You may declare a Secondary Disposition. You cannot gain the Impassioned effects of your Secondary Disposition.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "emotionAugment": true
+    }
+  }
+}

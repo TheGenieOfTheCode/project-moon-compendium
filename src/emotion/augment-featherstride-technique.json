@@ -1,0 +1,57 @@
+{
+  "_id": "pmEmoAugFeathers",
+  "_key": "!items!pmEmoAugFeathers",
+  "name": "Featherstride Technique",
+  "type": "effect",
+  "folder": "pmEmoFolderAugme",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Haste.webp",
+  "sort": 150000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Not automated: the system does not track Opportunity Attacks.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules (automated by Project Moon Compendium)"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "When you would take an Opportunity Attack from an enemy",
+    "positive": "<p>If you have additional movement remaining granted by [[/status Haste]], you may use this movement to move out of the enemy's range and nullify the Opportunity Attack. This does not waste the Reaction of the attacker. This can be activated ([[/status Haste]]/2) times in a round.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "emotionAugment": true
+    }
+  }
+}

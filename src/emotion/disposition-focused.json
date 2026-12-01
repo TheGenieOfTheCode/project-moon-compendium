@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispFocused",
+  "_key": "!items!pmEmoDispFocused",
+  "name": "Focused",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Mark.webp",
+  "sort": 110000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 1 additional Emotion from Clash Win and Stagger/Takedown of an enemy when attacking a Marked target.</p><p><strong>Impassioned:</strong> When you declare Techniques for a single Action/Clash Targeting your Marked Target, reduce the final Emotion cost by 1 for each unique Technique declared (minimum 1).</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

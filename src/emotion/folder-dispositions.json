@@ -1,0 +1,12 @@
+{
+  "_id": "pmEmoFolderDispo",
+  "_key": "!folders!pmEmoFolderDispo",
+  "type": "Item",
+  "folder": null,
+  "name": "Dispositions",
+  "color": "#a45ee5",
+  "sorting": "a",
+  "description": "",
+  "sort": 200000,
+  "flags": {}
+}

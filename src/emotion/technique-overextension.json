@@ -1,0 +1,65 @@
+{
+  "_id": "pmEmoTechOverext",
+  "_key": "!items!pmEmoTechOverext",
+  "name": "Overextension",
+  "type": "effect",
+  "folder": "pmEmoFolderTechn",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 150000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Technique: costs Emotion instead of Effect Points. Declared in the Choose a Skill and Retaliate dialogs, or used as an Action from the Emotion panel.</em></p>",
+    "slug": "overextension",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "cost": 3,
+    "stackMax": 1,
+    "appliesTo": "skill",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Your attack range is increased by 1 SQR for this attack.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "technique": {
+        "per": 3,
+        "stack": false,
+        "max": 1,
+        "proc": "always",
+        "onAction": false,
+        "actionOnly": false,
+        "attackOnly": true
+      }
+    }
+  }
+}

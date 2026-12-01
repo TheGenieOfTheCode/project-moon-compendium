@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispProtect",
+  "_key": "!items!pmEmoDispProtect",
+  "name": "Protective",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/PlayerState_Protect.webp",
+  "sort": 160000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 1 Emotion when intercepting with the Protect action, you cannot lose Emotion as a result of these interceptions.</p><p><strong>Impassioned:</strong> When you use the Protect Action, you can move to be adjacent to any ally being attacked out of your turn as long as you have movement left. Each SQR you move out of your turn counts as 2 SQRs of movement of your movement action.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

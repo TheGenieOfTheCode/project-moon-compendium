@@ -1,0 +1,57 @@
+{
+  "_id": "pmEmoAugMeditati",
+  "_key": "!items!pmEmoAugMeditati",
+  "name": "Meditation",
+  "type": "effect",
+  "folder": "pmEmoFolderAugme",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 140000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Listed in the Emotion panel's Use Technique window: Staggers you and gives 8 Emotion.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules (automated by Project Moon Compendium)"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "You can use an Action to [[/status Stagger]] yourself, treating it as a normal [[/status Stagger]]. You may choose to not lose SP from this",
+    "positive": "<p>Immediately Gain 8 Emotion after Staggering yourself this way. Any other Effect with this conditional also activates this.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "emotionAugment": true
+    }
+  }
+}

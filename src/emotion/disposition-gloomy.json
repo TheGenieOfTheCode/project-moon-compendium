@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispGloomy0",
+  "_key": "!items!pmEmoDispGloomy0",
+  "name": "Gloomy",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Sinking.webp",
+  "sort": 130000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 1 Emotion on Clash Lose (do not lose Emotion) and lose 1 Emotion on Clash Win (do not gain Emotion). On a Clash Win which causes stagger/takedown of an enemy, nullify Emotion Loss. A number of times per round equal to your Action count, you can ignore Emotion loss via clashing.</p><p><strong>Impassioned:</strong> One-sided attacks on enemies do not cause Emotion loss. You may choose to replace your Clash Win effects with your Clash Lose effects during one-sided attacks on enemies.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

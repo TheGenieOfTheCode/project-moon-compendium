@@ -1,0 +1,65 @@
+{
+  "_id": "pmEmoTechVitalSt",
+  "_key": "!items!pmEmoTechVitalSt",
+  "name": "Vital Strike",
+  "type": "effect",
+  "folder": "pmEmoFolderTechn",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 120000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Technique: costs Emotion instead of Effect Points. Declared in the Choose a Skill and Retaliate dialogs, or used as an Action from the Emotion panel.</em></p>",
+    "slug": "vital-strike",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "cost": 4,
+    "stackMax": 5,
+    "appliesTo": "skill",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "onClashResult",
+    "procResult": "win",
+    "procResultLocked": true,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Deal [3*N] HP Damage to the target. Increase HP Damage by [3*N] if this was used on a Reaction.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[On Clash Win with Attack]\ndeal (3*N) hp damage to target;\n\n[On Clash Win with Defense]\ndeal (6*N) hp damage to target;"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "technique": {
+        "per": 4,
+        "stack": true,
+        "max": 5,
+        "proc": "win",
+        "onAction": false,
+        "actionOnly": false,
+        "attackOnly": false
+      }
+    }
+  }
+}

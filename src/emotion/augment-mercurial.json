@@ -1,0 +1,57 @@
+{
+  "_id": "pmEmoAugMercuria",
+  "_key": "!items!pmEmoAugMercuria",
+  "name": "Mercurial",
+  "type": "effect",
+  "folder": "pmEmoFolderAugme",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 120000,
+  "system": {
+    "name": "",
+    "description": "<p><em>The Emotion panel's Change Disposition button unlocks at the start of your turn.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules (automated by Project Moon Compendium)"
+    },
+    "cost": 2,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "At the start of your turn",
+    "positive": "<p>You may change your active Disposition(s).</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "emotionAugment": true
+    }
+  }
+}

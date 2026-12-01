@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispWrathfu",
+  "_key": "!items!pmEmoDispWrathfu",
+  "name": "Wrathful",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Frenzy.webp",
+  "sort": 180000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 1 additional Emotion from Clash Win and Stagger/Takedown of an enemy when a Skill is used.</p><p><strong>Impassioned:</strong> You can push limits even when you have sufficient Light for the skill. Per combat, you may push limits up to [Rank] additional times.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

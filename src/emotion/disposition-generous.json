@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispGenerou",
+  "_key": "!items!pmEmoDispGenerou",
+  "name": "Generous",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/PlayerState_Assist.webp",
+  "sort": 120000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 2 Emotion when utilizing the Assist action on an ally, applying an item to an ally, or applying a positive effect to an ally.</p><p><strong>Impassioned:</strong> If you spend an Action to assist on a Clash during Combat, it does not consume light.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

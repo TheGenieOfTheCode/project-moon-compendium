@@ -15,6 +15,18 @@ Then enable **Genie's Project Moon Compendium** in your world.
 
 ## What's inside
 
+### Emotion (Advanced Rule)
+
+The rulebook's Emotion rules, automated with nothing to paste:
+
+- **Emotion** builds during combat: +1 per Clash Win, -1 per Clash Lose, +1 for a Stagger or Takedown (which the player can give to an ally). Each change posts a chat message.
+- **Dispositions** (all 10) change how Emotion is gained. Set a preset on the sheet's Combat tab (Random by default); when combat starts the GM gets one window to adjust everyone. Impassioned, Multifaceted and Mercurial are supported.
+- **Techniques** (all 18) are picked in the system's Choose a Skill and Retaliate dialogs and paid in Emotion; "On Action" ones and Meditation are used from the Emotion panel (token HUD or sheet).
+- Gains the game can't see (Assist, converting to a Block, the 2-Handed free attack, a sacrificed limb) have buttons in the Emotion panel.
+- A world setting picks who builds Emotion: everyone, or player characters only.
+
+The **Homebrew Setup** compendium has an "Emotion: How It Works" journal.
+
 ### Boi's Homebrew (from *Boi's Homebrew Effects List*)
 
 | Item | Type | What it does |

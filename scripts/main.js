@@ -1,9 +1,11 @@
-import { promptChoiceDialog } from "/systems/projectmoonttrpg/module/easy-effects/choice-dialog.js";
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
 import { CompendiumFlags } from "/systems/projectmoonttrpg/module/homebrew/compendium/compendium-flags.js";
+import { alliesOf, pickAlly } from "./ally-picker.js";
+import { registerEmotion } from "./emotion/index.js";
 
 export const MODULE_ID = "project-moon-compendium";
-const ITEM_PACK = `${MODULE_ID}.official-automated`;
+// Packs whose items keep official names and should win over the system's copies.
+const OVERRIDE_PACKS = [`${MODULE_ID}.official-automated`, `${MODULE_ID}.emotion`];
 
 // `proc "Give Ally: (2) Strength, (2) Endurance next round"` from any Easy Effects script;
 // "Give Self Or Ally:" also offers the giver. Easy Effects can't list characters, so the
@@ -11,14 +13,18 @@ const ITEM_PACK = `${MODULE_ID}.official-automated`;
 const GIVE_ALLY = /^Give (Self Or )?Ally:\s*(.+?)(?:\s+next\s+(round|turn))?\s*$/i;
 const GRANT = /^\(?([\d\s+\-*/().]+?)\)?\s+(.+)$/;
 
-// Our automated copies keep the official names; priority 10 is what the system gives a homebrew
-// pack so same-name entries win. Only set once, so a GM's own choice in the Homebrew menu stays.
+// Priority 10 is what the system gives a homebrew pack so same-name entries win. Only set once,
+// so a GM's own choice in the Homebrew menu stays.
 Hooks.once("ready", async () => {
-  if (!game.user.isGM || !game.packs.get(ITEM_PACK)) return;
+  if (!game.user.isGM) return;
   const stored = game.settings.get("projectmoonttrpg", "compendiumPackConfigs") ?? {};
-  if (stored[ITEM_PACK]) return;
-  await CompendiumFlags.set(ITEM_PACK, { priority: 10 });
+  for (const pack of OVERRIDE_PACKS) {
+    if (!game.packs.get(pack) || stored[pack]) continue;
+    await CompendiumFlags.set(pack, { priority: 10 });
+  }
 });
+
+registerEmotion();
 
 Hooks.on("pmttrpg.procTriggered", (payload) => {
   void onProcTriggered(payload);
@@ -35,30 +41,19 @@ async function onProcTriggered({ procName, proccer, focus } = {}) {
     console.warn(`${MODULE_ID} | Could not read the statuses in proc '${procName}'`);
     return;
   }
-  const includeSelf = !!match[1];
   const arrival = match[3]?.toLowerCase() ?? null;
-
-  const allies = [...(includeSelf ? [giver] : []), ...alliesOf(giver)];
   const what = grants.map((g) => `${g.amount} ${g.status}`).join(" and ");
   const when = arrival ? ` next ${arrival}` : "";
-  if (!allies.length) {
+
+  if (!match[1] && !alliesOf(giver).length) {
     ui.notifications?.info(game.i18n.format("PMCOMP.GiveAlly.NoAllies", { what, name: giver.name }));
     return;
   }
-
-  const choices = allies.map((actor, i) => ({
-    id: `ally${i}`,
-    label: actor === giver ? game.i18n.format("PMCOMP.GiveAlly.Self", { name: actor.name }) : actor.name,
-  }));
-  const picked = await promptChoiceDialog({
+  const ally = await pickAlly(giver, {
+    includeSelf: !!match[1],
     prompt: game.i18n.format("PMCOMP.GiveAlly.Prompt", { what, when }),
-    choices,
-    actor: giver,
   });
-  const index = choices.findIndex((c) => c.id === picked);
-  if (index < 0) return;
-
-  const ally = allies[index];
+  if (!ally) return;
   for (const grant of grants) {
     if (arrival) {
       await runAsOwnerOrGM(ally, "addPendingStatusStacks", {
@@ -91,28 +86,4 @@ function parseGrants(text) {
     if (amount > 0) grants.push({ amount, status: m[2].trim() });
   }
   return grants;
-}
-
-// Same rule as the system's `allies`: same token disposition, never the giver.
-function alliesOf(giver) {
-  const disposition = dispositionOf(giver);
-  if (disposition == null) return [];
-  const pool = game.combat
-    ? game.combat.combatants.map((c) => c.actor)
-    : (canvas.scene?.tokens.map((t) => t.actor) ?? []);
-  const seen = new Set([giver.uuid]);
-  const out = [];
-  for (const actor of pool) {
-    if (!actor || seen.has(actor.uuid)) continue;
-    seen.add(actor.uuid);
-    if (dispositionOf(actor) !== disposition) continue;
-    if ((actor.getStatusStacks?.("Defeated") ?? 0) > 0) continue;
-    out.push(actor);
-  }
-  return out;
-}
-
-function dispositionOf(actor) {
-  if (actor.isToken) return actor.token?.disposition ?? null;
-  return actor.getActiveTokens?.(true)?.[0]?.document?.disposition ?? null;
 }

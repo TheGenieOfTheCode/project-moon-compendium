@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispVengefu",
+  "_key": "!items!pmEmoDispVengefu",
+  "name": "Vengeful",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Karmic Consequence.webp",
+  "sort": 190000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 1 Emotion when using the free attack from a Defensive 2-Handed weapon. Emotion is not lost when utilizing this free attack.</p><p><strong>Impassioned:</strong> Defensive 2 Handed's free attack action may be used more than once per round. Additionally, you may choose if Defensive 2 Handed's free attack would activate when you are attacked instead of an ally, but this choice lasts for the duration of the Disposition.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

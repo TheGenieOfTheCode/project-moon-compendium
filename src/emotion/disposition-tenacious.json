@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispTenacio",
+  "_key": "!items!pmEmoDispTenacio",
+  "name": "Tenacious",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Indomitable Shield.webp",
+  "sort": 170000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 1 Emotion on round end while at greater than 0 HP. Upon entering this Disposition, select whether you will additionally gain 1 Emotion at round end while being above OR below 50% HP. A number of times per round equal to your Action count, you ignore Emotion loss via clashing.</p><p><strong>Impassioned:</strong> On a successful Technique use, you may regen 3 HP per Emotion spent.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

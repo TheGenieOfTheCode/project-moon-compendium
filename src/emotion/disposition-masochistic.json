@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispMasochi",
+  "_key": "!items!pmEmoDispMasochi",
+  "name": "Masochistic",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Thorns.webp",
+  "sort": 140000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Gain 3 Emotion when you take a one-sided attack. Gain 5 Emotion when sacrificing a limb.</p><p><strong>Impassioned:</strong> While taking a one-sided attack, gain 2 Damage Reduction for the purpose of calculating damage.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": "[On Taking Attack Damage]\nrequire hasFlag \"emotion_onesided\" self == 1 and hasFlag \"emotion_impassioned\" self == 1 then reduce damage by 2;"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

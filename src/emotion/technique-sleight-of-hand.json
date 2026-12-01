@@ -1,0 +1,65 @@
+{
+  "_id": "pmEmoTechSleight",
+  "_key": "!items!pmEmoTechSleight",
+  "name": "Sleight of Hand",
+  "type": "effect",
+  "folder": "pmEmoFolderTechn",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 170000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Technique: costs Emotion instead of Effect Points. Declared in the Choose a Skill and Retaliate dialogs, or used as an Action from the Emotion panel.</em></p>",
+    "slug": "sleight-of-hand",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "skill",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "onClashResult",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Sheathe your current weapon and pull out a new weapon or tool (provided you have the hands).</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[On Clash Win]\nproc \"Technique: Sleight of Hand\";\n\n[On Clash Lose]\nproc \"Technique: Sleight of Hand\";"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "technique": {
+        "per": 4,
+        "stack": false,
+        "max": 1,
+        "proc": "either",
+        "onAction": true,
+        "actionOnly": false,
+        "attackOnly": false
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_id": "pmEmoTechUpheava",
+  "_key": "!items!pmEmoTechUpheava",
+  "name": "Upheaval",
+  "type": "effect",
+  "folder": "pmEmoFolderTechn",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 250000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Technique: costs Emotion instead of Effect Points. Declared in the Choose a Skill and Retaliate dialogs, or used as an Action from the Emotion panel.</em></p>",
+    "slug": "upheaval",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "cost": 1,
+    "stackMax": 5,
+    "appliesTo": "skill",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "onClashResult",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Create [2*N] SQRs of difficult terrain starting in an adjacent SQR when used On Clash [Result], or [3*N] SQRs On Action. All SQRs must be contiguous.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[On Clash Win]\nproc \"Technique: Upheaval\" with (N) as n;\n\n[On Clash Lose]\nproc \"Technique: Upheaval\" with (N) as n;"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "technique": {
+        "per": 1,
+        "stack": true,
+        "max": 5,
+        "proc": "either",
+        "onAction": true,
+        "actionOnly": false,
+        "attackOnly": false
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_id": "pmEmoStatusEmoti",
+  "_key": "!items!pmEmoStatusEmoti",
+  "name": "Emotion",
+  "type": "status",
+  "folder": "pmEmoFolderEmoti",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 100000,
+  "system": {
+    "name": "",
+    "description": "<p>A resource built during combat: +1 for every Clash Win, +1 more when Staggering or Taking Down an enemy (which can be given to an ally instead), and -1 for every Clash Lose. A character's Disposition changes how it is gained. Spent on Techniques. Cleared at the end of combat.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 0,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

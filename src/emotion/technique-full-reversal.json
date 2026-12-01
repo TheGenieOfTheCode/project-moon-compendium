@@ -1,0 +1,65 @@
+{
+  "_id": "pmEmoTechFullRev",
+  "_key": "!items!pmEmoTechFullRev",
+  "name": "Full Reversal",
+  "type": "effect",
+  "folder": "pmEmoFolderTechn",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 210000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Technique: costs Emotion instead of Effect Points. Declared in the Choose a Skill and Retaliate dialogs, or used as an Action from the Emotion panel.</em></p>",
+    "slug": "full-reversal",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "cost": 2,
+    "stackMax": 3,
+    "appliesTo": "skill",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Can only be used with the free Attack Action gained from the Defensive 2-Handed property. The attack gains [N] power. If you attack the same target that you Defensive Clash Won against prior on that turn, gain an additional [N] power. (Max 3)</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[On Clash Start with Attack]\npower up attack N;"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "technique": {
+        "per": 2,
+        "stack": true,
+        "max": 3,
+        "proc": "always",
+        "onAction": false,
+        "actionOnly": false,
+        "attackOnly": true
+      }
+    }
+  }
+}

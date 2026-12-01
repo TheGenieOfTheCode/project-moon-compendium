@@ -1,0 +1,25 @@
+{
+  "_id": "pmEmotionGuide00",
+  "_key": "!journal!pmEmotionGuide00",
+  "name": "Emotion: How It Works",
+  "folder": null,
+  "sort": 200000,
+  "ownership": { "default": 0 },
+  "flags": {},
+  "pages": [
+    {
+      "_id": "pmEmotionHowTo00",
+      "_key": "!journal.pages!pmEmotionGuide00.pmEmotionHowTo00",
+      "name": "How It Works",
+      "type": "text",
+      "title": { "show": true, "level": 1 },
+      "sort": 100000,
+      "ownership": { "default": -1 },
+      "flags": {},
+      "text": {
+        "format": 1,
+        "content": "<p>The rulebook's <strong>Advanced Rule: Emotion</strong>, automated. Nothing to paste: it works as soon as the module is on.</p><h2>Before a fight</h2><ul><li><strong>Who builds Emotion</strong> is a module setting: everyone (default) or player characters only.</li><li>Each character sheet's <strong>Combat</strong> tab has an <strong>Emotion</strong> section with the Disposition to use at combat start. It starts as <strong>Random</strong>. Tenacious also picks above or below 50% HP.</li></ul><h2>When combat starts</h2><ul><li>Every character gets their preset Disposition straight away (Random rolls one).</li><li>The GM gets a <strong>Dispositions</strong> window listing everyone, ready to change any row, pick Possessive bonds, and set a Secondary Disposition for characters with Multifaceted. <strong>Confirm</strong> announces everyone's Disposition in chat; closing the window keeps the presets and announces them too.</li><li><strong>No Emotion This Combat</strong> turns Emotion off for that fight.</li></ul><h2>During combat</h2><ul><li>Counted for you, each with a chat message: Clash Win and Lose, Stagger and Takedown (the +1 can be given to an ally), and the Disposition rules the game can see: Focused, Gloomy, Masochistic, Possessive, Protective, Tenacious, Wrathful.</li><li>The <strong>Emotion</strong> button on the token HUD or the sheet opens the Emotion panel: your Emotion with + and -, your Disposition, Emotion Level uses, and buttons for gains the game can't see (Anxious converting to a Block, Generous assists and items, a Masochistic limb, Possessive items on the bond, the Vengeful free attack).</li><li><strong>Techniques</strong>: pick them in the Choose a Skill and Retaliate dialogs. The Emotion is spent when you confirm. Techniques that need the map or the sheet (Quick Step, Upheaval, Create Barrier, Sleight of Hand, Adaptability) post a reminder to do it by hand.</li><li><strong>Use Technique</strong> in the Emotion panel uses a Technique as an Action, and Meditation for characters with that augment.</li></ul><h2>After combat</h2><p>Emotion and Dispositions are cleared.</p>"
+      }
+    }
+  ]
+}

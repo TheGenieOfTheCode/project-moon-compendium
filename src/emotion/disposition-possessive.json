@@ -1,0 +1,50 @@
+{
+  "_id": "pmEmoDispPossess",
+  "_key": "!items!pmEmoDispPossess",
+  "name": "Possessive",
+  "type": "status",
+  "folder": "pmEmoFolderDispo",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Aggro.webp",
+  "sort": 150000,
+  "system": {
+    "name": "",
+    "description": "<p><strong>Disposition.</strong> Select an ally upon entering this Disposition, this becomes your bond. Gain 1 Emotion when you Protect your bond, Clash Win against the same target they last targeted, or use an item or positive augmentation effect on them.</p><p><strong>Impassioned:</strong> Your bonded ally only counts as an ally when it is beneficial to you. Your bonded ally may elect to act on your initiative instead of their own, but this choice lasts for the duration of the Disposition.</p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "stacks": 1,
+    "stackMax": 1,
+    "priority": 0,
+    "pending": false,
+    "arrival": "",
+    "shelved": false,
+    "origin": "",
+    "proc": {
+      "turnStart": false,
+      "startOfRound": false,
+      "endOfRound": false,
+      "actionOrReaction": false,
+      "attackerBurst": false,
+      "onHitWhenActorHas": false,
+      "onHitWhenTargetHas": false,
+      "alwaysActive": false,
+      "skillEffect": false
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "disposition": true
+    }
+  }
+}

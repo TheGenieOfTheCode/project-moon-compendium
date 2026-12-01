@@ -1,0 +1,12 @@
+{
+  "_id": "pmEmoFolderEmoti",
+  "_key": "!folders!pmEmoFolderEmoti",
+  "type": "Item",
+  "folder": null,
+  "name": "Emotion",
+  "color": "#a45ee5",
+  "sorting": "a",
+  "description": "",
+  "sort": 100000,
+  "flags": {}
+}

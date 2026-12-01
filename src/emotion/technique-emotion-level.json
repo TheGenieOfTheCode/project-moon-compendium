@@ -1,0 +1,65 @@
+{
+  "_id": "pmEmoTechEmotion",
+  "_key": "!items!pmEmoTechEmotion",
+  "name": "Emotion Level",
+  "type": "effect",
+  "folder": "pmEmoFolderTechn",
+  "img": "modules/project-moon-compendium/icons/emotion.webp",
+  "sort": 230000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Technique: costs Emotion instead of Effect Points. Declared in the Choose a Skill and Retaliate dialogs, or used as an Action from the Emotion panel.</em></p>",
+    "slug": "emotion-level",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules: Advanced Rule Emotion"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "skill",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "onClashResult",
+    "procResult": "win",
+    "procResultLocked": true,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Gain 1 Light. The cost of this Technique increases by 4 Emotion for each time Emotion Level has already been increased during this combat. This gain does not count against the user's natural Light recovery cap. This Technique can be used as an Action by spending an additional 2 Emotion.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[On Clash Win]\nproc \"Technique: Emotion Level\";"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "technique": {
+        "per": 4,
+        "stack": false,
+        "max": 1,
+        "proc": "win",
+        "onAction": true,
+        "actionOnly": false,
+        "attackOnly": false
+      }
+    }
+  }
+}

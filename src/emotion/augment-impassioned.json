@@ -1,0 +1,57 @@
+{
+  "_id": "pmEmoAugImpassio",
+  "_key": "!items!pmEmoAugImpassio",
+  "name": "Impassioned",
+  "type": "effect",
+  "folder": "pmEmoFolderAugme",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Mark%20of%20the%20Prescript.webp",
+  "sort": 100000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Read by the Emotion rules: unlocks your Disposition's Impassioned effect. Bought negative, you get no Disposition and gain no Emotion.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules (automated by Project Moon Compendium)"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": true,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "",
+    "positive": "<p>Gain the benefits of the Impassioned effects when your Disposition is selected.</p>",
+    "negative": "<p>You cannot declare a Disposition on Combat Start, and cannot gain Emotion.</p>",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "emotionAugment": true
+    }
+  }
+}

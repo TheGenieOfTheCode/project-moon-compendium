@@ -1,0 +1,57 @@
+{
+  "_id": "pmEmoAugFervor00",
+  "_key": "!items!pmEmoAugFervor00",
+  "name": "Fervor",
+  "type": "effect",
+  "folder": "pmEmoFolderAugme",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 130000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Automated.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Community Rules (automated by Project Moon Compendium)"
+    },
+    "cost": 4,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "regular"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "onClash",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "action",
+    "procCondition": "",
+    "positive": "<p>Gain 1 Dice Power Up for every time the character utilizes Emotion Level this combat (Max of 3).</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[On Clash Start with CHOICE]\nrequire hasFlag \"emotion_level_uses\" self == 1 then power up CHOICE (min(self.flag.emotion_level_uses, 3));"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "emotionAugment": true
+    }
+  }
+}
