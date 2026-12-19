@@ -4,6 +4,7 @@ import {
   EMOTION_ICON, FERVOR, MODULE_ID, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive, getEmotion,
   hasAugmentEffect, isImpassioned, isMarked, postEmotionMessage, t,
 } from "./common.js";
+import { findActorByItemIds } from "../find-actor.js";
 import { emotionLevelCost, changeDisposition } from "./panel.js";
 import { shove } from "./shove.js";
 
@@ -30,13 +31,6 @@ function costOf(tech, n, actor, { asAction = false } = {}) {
 }
 
 const procLabel = (tech) => t(`Proc.${tech.proc}`);
-
-function findActorByItemIds(ids) {
-  const wanted = ids.filter(Boolean);
-  if (!wanted.length) return null;
-  const pool = [...canvas.tokens.controlled.map((tk) => tk.actor), ...(game.combat?.combatants.map((c) => c.actor) ?? []), ...game.actors];
-  return pool.find((a) => a && wanted.some((id) => a.items.has(id))) ?? null;
-}
 
 // Focused (Impassioned) against a Marked target: -1 per unique Technique; the caller keeps the total at 1 or more.
 function focusedDiscount(actor, targetActor, count) {
@@ -270,9 +264,8 @@ async function useAsAction(actor) {
 }
 
 export function registerTechniques() {
-  Hooks.on("renderDialogV2", (app, element) => {
-    const root = element instanceof HTMLElement ? element : element?.[0];
-    if (!root || root.querySelector(".pmc-techniques") || !emotionActive()) return;
+  Hooks.on("renderDialogV2", (app, root) => {
+    if (root.querySelector(".pmc-techniques") || !emotionActive()) return;
     if (root.querySelector("input[name=skillId]")) {
       const ids = [...root.querySelectorAll("input[name=skillId]")].map((i) => i.value);
       const actor = findActorByItemIds(ids);

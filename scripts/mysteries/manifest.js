@@ -1,6 +1,6 @@
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
 import { promptChoiceDialog } from "/systems/projectmoonttrpg/module/easy-effects/choice-dialog.js";
-import { EGO_ICON, MANIFESTED, MODULE_ID, activeManifest, kindsOf, manifestedItems, mysteryOf, t } from "./common.js";
+import { EGO_ICON, MANIFESTED, MODULE_ID, activeManifest, esc, kindsOf, manifestedItems, mysteryOf, t } from "./common.js";
 
 const REQUIREMENTS = ["Reaction Cost", "Action Cost", "Sanity Cost", "Sanity Drain", "Health Threshold", "Reverse Threshold", "Delay Activation"];
 const ENDS_ON = /^(Staggered|Panic\b)/;
@@ -65,18 +65,16 @@ export async function endManifest(actor, { quiet = false } = {}) {
   if (!quiet) await post(actor, [t("EndedMsg", { name: esc(saved.name) })]);
 }
 
-const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
-
 async function post(actor, lines) {
   const content = `<div class="pmc-mystery-msg"><img src="${EGO_ICON}" alt=""><div>${lines.filter(Boolean).map((l) => `<p>${l}</p>`).join("")}</div></div>`;
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, flags: { [MODULE_ID]: { mystery: true } } });
 }
 
 export function registerManifest() {
-  // Staggered or Panic ends a Manifested Mystery; Mira wants a reminder, not an automatic switch-off.
+  // Staggered or Panic ends a Manifested Mystery. Only a reminder: the player switches it off.
   Hooks.on("createItem", (item) => {
     const actor = item.parent;
-    if (!game.user.isGM || item.type !== "status" || !ENDS_ON.test(item.name) || !activeManifest(actor)) return;
+    if (game.users.activeGM?.id !== game.user.id || item.type !== "status" || !ENDS_ON.test(item.name) || !activeManifest(actor)) return;
     void post(actor, [t("EndsNowMsg", { name: esc(actor.name), status: esc(item.name) })]);
   });
 
@@ -87,10 +85,9 @@ export function registerManifest() {
     if (drain) void post(actor, [t("DrainMsg", { name: esc(actor.name), sp: 2 * (drain.stack ?? 1) })]);
   });
 
-  Hooks.on("renderTokenHUD", (hud, element) => {
+  Hooks.on("renderTokenHUD", (hud, root) => {
     const actor = hud.object?.actor;
-    const root = element instanceof HTMLElement ? element : element?.[0];
-    const col = root?.querySelector(".col.right");
+    const col = root.querySelector(".col.right");
     if (!actor?.isOwner || !col || !kindsOf(actor).manifested || !manifestedItems(actor).length) return;
     const on = !!activeManifest(actor);
     const btn = document.createElement("button");

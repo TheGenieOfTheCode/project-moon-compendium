@@ -7,6 +7,7 @@ export const SP_ICON = "systems/projectmoonttrpg/assets/icons/sheet/SanityIcons_
 export const KINDS = ["awakened", "permanent", "manifested"];
 export const MAX_SP_STEPS = 5;
 
+export const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 export const t = (key, data) => (data ? game.i18n.format(`PMCOMP.Mystery.${key}`, data) : game.i18n.localize(`PMCOMP.Mystery.${key}`));
 
 // Maxo's Awakened Mystery table. Attack rolls get the Rank as Dice Power from the system already; defense rolls don't.

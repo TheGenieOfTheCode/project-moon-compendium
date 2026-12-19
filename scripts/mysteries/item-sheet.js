@@ -1,17 +1,14 @@
 import {
-  AWAKENED, EGO_ICON, MANIFESTED, MAX_SP_STEPS, MODULE_ID, diceLabel, epMaxOf, isAwakened, isManifestedItem, kindOf, kindsOf, mysteryOf, rankOf,
-  spCostOf, spSteps, t,
+  AWAKENED, EGO_ICON, MANIFESTED, MAX_SP_STEPS, MODULE_ID, diceLabel, epMaxOf, esc, isAwakened, isManifestedItem, kindOf, kindsOf, mysteryOf,
+  rankOf, spCostOf, spSteps, t,
 } from "./common.js";
 
-const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 const TYPES = Object.keys(AWAKENED);
 const DAMAGE = ["weapon", "slash", "pierce", "blunt"];
 
 export function registerItemSheet() {
-  Hooks.on("renderPMTTRPGItemSheet", (app, element) => {
-    const root = element instanceof HTMLElement ? element : element?.[0];
+  Hooks.on("renderPMTTRPGItemSheet", (app, root) => {
     const item = app.document;
-    if (!root || !item) return;
     try {
       if (isAwakened(item)) awakenedTab(app, root, item);
       else if (isManifestedItem(item)) manifestedTab(app, root, item);

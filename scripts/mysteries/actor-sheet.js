@@ -1,14 +1,10 @@
 import {
-  EGO_ICON, KINDS, MODULE_ID, SP_ICON, activeManifest, diceLabel, isAwakened, isManifestedItem, isPermanent, kindOf, kindsOf, mysteryOf, t,
+  EGO_ICON, KINDS, MODULE_ID, SP_ICON, activeManifest, diceLabel, esc, isAwakened, isManifestedItem, isPermanent, kindOf, kindsOf, mysteryOf, t,
 } from "./common.js";
 import { toggleManifest } from "./manifest.js";
 
-const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
-
 export function registerActorSheet() {
-  Hooks.on("renderPMTTRPGCharacterSheet", (app, element) => {
-    const root = element instanceof HTMLElement ? element : element?.[0];
-    if (!root || !app.document) return;
+  Hooks.on("renderPMTTRPGCharacterSheet", (app, root) => {
     try {
       injectKinds(app, root);
       injectAwakened(app, root);

@@ -160,10 +160,9 @@ class EmotionPanel extends foundry.applications.api.ApplicationV2 {
 export function registerPanel() {
   Hooks.on("pmcomp.openEmotionPanel", (actor) => openEmotionPanel(actor));
 
-  Hooks.on("renderTokenHUD", (hud, element) => {
+  Hooks.on("renderTokenHUD", (hud, root) => {
     const actor = hud.object?.actor;
-    const root = element instanceof HTMLElement ? element : element?.[0];
-    const col = root?.querySelector(".col.right");
+    const col = root.querySelector(".col.right");
     if (!actor || !col || !canHaveEmotion(actor) || !emotionActive()) return;
     const btn = document.createElement("button");
     btn.type = "button";

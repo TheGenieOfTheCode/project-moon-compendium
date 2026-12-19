@@ -201,10 +201,9 @@ function openDispositionWindow(combat, entries) {
   });
 }
 
-function injectSheetSection(app, element) {
+function injectSheetSection(app, root) {
   const actor = app.document;
-  const root = element instanceof HTMLElement ? element : element?.[0];
-  const anchor = root?.querySelector(".equipment-section--initiative");
+  const anchor = root.querySelector(".equipment-section--initiative");
   if (!actor || !anchor || root.querySelector(".pmc-emotion-section")) return;
   const preset = presetOf(actor);
   const editable = app.isEditable;

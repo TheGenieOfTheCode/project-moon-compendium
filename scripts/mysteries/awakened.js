@@ -1,7 +1,6 @@
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
-import { MODULE_ID, SP_ICON, isAwakened, mysteryOf, t } from "./common.js";
-
-const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
+import { findActorByItemIds } from "../find-actor.js";
+import { MODULE_ID, SP_ICON, esc, isAwakened, mysteryOf, t } from "./common.js";
 
 export function registerAwakened() {
   // Fires once per clash, on the client of whoever confirmed it.
@@ -25,10 +24,7 @@ export function registerAwakened() {
     if (foundry.utils.hasProperty(changes, "flags.projectmoonttrpg.clashState")) setDamageType(msg, changes);
   });
 
-  Hooks.on("renderDialogV2", (app, element) => {
-    const root = element instanceof HTMLElement ? element : element?.[0];
-    if (root) markDialog(root);
-  });
+  Hooks.on("renderDialogV2", (app, root) => markDialog(root));
 }
 
 async function paySanity(actor, skill) {
@@ -52,9 +48,7 @@ function markDialog(root) {
   const radios = [...root.querySelectorAll("input[name=skillId]")];
   const options = [...root.querySelectorAll("select[name=declaredSkillId] option, .clash-skill-option")];
   if (!radios.length && !options.length) return;
-  const ids = [...radios.map((r) => r.value), ...options.map((o) => o.value ?? o.dataset.skillId)].filter(Boolean);
-  const actor = [...(game.combat?.combatants.map((c) => c.actor) ?? []), ...canvas.tokens.controlled.map((tk) => tk.actor), ...game.actors]
-    .find((a) => a && ids.some((id) => a.items.has(id)));
+  const actor = findActorByItemIds([...radios.map((r) => r.value), ...options.map((o) => o.value ?? o.dataset.skillId)]);
   if (!actor) return;
   const sp = Number(actor.system.attributes.sp.value) || 0;
   for (const radio of radios) {
