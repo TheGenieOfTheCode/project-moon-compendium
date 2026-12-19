@@ -57,7 +57,6 @@ function applyMystery(item) {
     // Paid in SP instead: a 0 Light cost makes the system skip its Light spend.
     d.lightCost = 0;
     d.mysterySpCost = spCostOf(item);
-    d.mysteryRange = type.range;
     const mods = (d.alwaysActiveCombatMods ??= {});
     mods.diceFormulas = { ...(mods.diceFormulas ?? {}), [type.die]: { count: 1, sides: type.sides, power: type.power(d.rank), flavor: null } };
   }

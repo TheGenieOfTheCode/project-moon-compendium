@@ -11,11 +11,11 @@ export const t = (key, data) => (data ? game.i18n.format(`PMCOMP.Mystery.${key}`
 
 // Maxo's Awakened Mystery table. Attack rolls get the Rank as Dice Power from the system already; defense rolls don't.
 export const AWAKENED = {
-  melee: { skillType: "attack", die: "attack", sides: 16, power: () => 0, range: 2 },
-  ranged: { skillType: "attack", die: "attack", sides: 14, power: () => 0, range: 10 },
-  mass: { skillType: "attack", die: "attack", sides: 12, power: () => 0, range: 4 },
-  block: { skillType: "block", die: "block", sides: 8, power: (rank) => 2 + rank, range: null },
-  evade: { skillType: "evade", die: "evade", sides: 12, power: (rank) => rank, range: null },
+  melee: { skillType: "attack", die: "attack", sides: 16, power: () => 0 },
+  ranged: { skillType: "attack", die: "attack", sides: 14, power: () => 0 },
+  mass: { skillType: "attack", die: "attack", sides: 12, power: () => 0 },
+  block: { skillType: "block", die: "block", sides: 8, power: (rank) => 2 + rank },
+  evade: { skillType: "evade", die: "evade", sides: 12, power: (rank) => rank },
 };
 
 export const mysteryOf = (item) => item?.flags?.[MODULE_ID]?.mystery ?? null;
@@ -34,6 +34,14 @@ export function rankOf(item) {
   const level = item?.actor?.system?.attributes?.level?.value;
   if (level != null) return Math.max(0, getRankFromLevel(Number(level) || 0));
   return Math.max(0, Number(item?.system?.rank ?? 0) || 0);
+}
+
+// The Mystery's own roll as the sheets show it ("1d16+3"), like a weapon's Offensive Dice. Attack rolls add the
+// Rank on top of the die; the weapon's Form and Hand bonuses join at roll time.
+export function diceLabel(item) {
+  const type = AWAKENED[mysteryOf(item)?.type] ?? AWAKENED.melee;
+  const power = type.power(rankOf(item)) + (type.die === "attack" ? rankOf(item) : 0);
+  return `1d${type.sides}${power ? `+${power}` : ""}`;
 }
 
 export const spSteps = (item) => Math.min(MAX_SP_STEPS, Math.max(0, Math.trunc(Number(mysteryOf(item)?.steps) || 0)));

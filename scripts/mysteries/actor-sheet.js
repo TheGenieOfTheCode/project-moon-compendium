@@ -1,5 +1,5 @@
 import {
-  EGO_ICON, KINDS, MODULE_ID, SP_ICON, activeManifest, isAwakened, isManifestedItem, isPermanent, kindOf, kindsOf, mysteryOf, t,
+  EGO_ICON, KINDS, MODULE_ID, SP_ICON, activeManifest, diceLabel, isAwakened, isManifestedItem, isPermanent, kindOf, kindsOf, mysteryOf, t,
 } from "./common.js";
 import { toggleManifest } from "./manifest.js";
 
@@ -31,7 +31,7 @@ function injectKinds(app, root) {
   const section = document.createElement("section");
   section.className = "equipment-section pmc-emotion-section pmc-mystery-kinds";
   section.innerHTML = `<header class="tab-section-header">
-      <h3 class="tab-section-title">${t("Mysteries")}</h3>
+      <h3 class="tab-section-title" data-tooltip="${t("Hint.Kinds")}">${t("Mysteries")}</h3>
       <div class="pmc-emotion-inline pmc-kind-boxes">
         ${KINDS.map((k) => `<label><input type="checkbox" data-kind="${k}" ${kinds[k] ? "checked" : ""} ${editable ? "" : "disabled"}> ${t(`Kind.${k}`)}</label>`).join("")}
       </div>
@@ -46,11 +46,11 @@ function injectKinds(app, root) {
 }
 
 // A section shaped like the system's own, holding the rows the system already drew for these items.
-function sectionBefore(target, { cls, title, button, help }) {
+function sectionBefore(target, { cls, title, button, hint }) {
   const s = document.createElement("section");
   s.className = `equipment-section ${cls}`;
-  s.innerHTML = `<header class="tab-section-header"><h3 class="tab-section-title">${title}</h3>${button ? `<button type="button" class="pmc-add-mystery">${button}</button>` : ""}</header>
-    ${help ? `<p class="help-text">${help}</p>` : ""}<ol class="items-list"></ol>`;
+  s.innerHTML = `<header class="tab-section-header"><h3 class="tab-section-title" data-tooltip="${esc(hint)}">${title}</h3>${button ? `<button type="button" class="pmc-add-mystery">${button}</button>` : ""}</header>
+    <ol class="items-list"></ol>`;
   target.before(s);
   return s;
 }
@@ -65,7 +65,7 @@ function injectAwakened(app, root) {
   const skills = root.querySelector(".equipment-section--skills");
   const items = actor.items.filter(isAwakened);
   if (!skills || root.querySelector(".pmc-awakened-section") || (!kindsOf(actor).awakened && !items.length)) return;
-  const s = sectionBefore(skills, { cls: "pmc-awakened-section", title: t("AwakenedTitle"), button: app.isEditable ? t("AddAwakened") : null, help: t("AwakenedHelp") });
+  const s = sectionBefore(skills, { cls: "pmc-awakened-section", title: t("AwakenedTitle"), button: app.isEditable ? t("AddAwakened") : null, hint: t("Hint.Awakened") });
   const list = s.querySelector(".items-list");
   for (const item of items) {
     const row = skills.querySelector(`li[data-item-id="${item.id}"]`);
@@ -74,12 +74,8 @@ function injectAwakened(app, root) {
     if (lightIcon) lightIcon.src = SP_ICON;
     const cost = row.querySelector(".item-lightcost");
     if (cost) cost.textContent = item.system.mysterySpCost;
-    const formulas = item.system.alwaysActiveCombatMods?.diceFormulas ?? {};
-    const die = Object.values(formulas).find(Boolean);
-    // Attack rolls add the Rank on top of the die, like the weapon chips show it.
-    const power = (die?.power ?? 0) + (formulas.attack ? Number(item.system.rank) || 0 : 0);
-    if (die) row.querySelector(".item-title-row__lead")?.insertAdjacentHTML("beforeend",
-      `<span class="item-dice pmc-mystery-dice"><span class="item-dice__inner"><span class="item-dice__label">1d${die.sides}${power ? `+${power}` : ""}</span></span></span>`);
+    row.querySelector(".item-title-row__lead")?.insertAdjacentHTML("beforeend",
+      `<span class="item-dice pmc-mystery-dice"><span class="item-dice__inner"><span class="item-dice__label">${diceLabel(item)}</span></span></span>`);
     list.append(row);
   }
   s.querySelector(".pmc-add-mystery")?.addEventListener("click", () =>
@@ -101,7 +97,7 @@ function injectManifested(app, root) {
   const aug = root.querySelector(".equipment-section--augment");
   const items = actor.items.filter(isManifestedItem);
   if (!aug || root.querySelector(".pmc-manifested-section") || (!kindsOf(actor).manifested && !items.length)) return;
-  const s = sectionBefore(aug, { cls: "pmc-manifested-section", title: t("ManifestedTitle"), button: app.isEditable ? t("AddManifested") : null, help: t("ManifestedHelp") });
+  const s = sectionBefore(aug, { cls: "pmc-manifested-section", title: t("ManifestedTitle"), button: app.isEditable ? t("AddManifested") : null, hint: t("Hint.Manifested") });
   const list = s.querySelector(".items-list");
   const current = activeManifest(actor)?.itemId;
   for (const item of items) {

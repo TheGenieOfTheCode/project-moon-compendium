@@ -1,5 +1,5 @@
 import {
-  AWAKENED, EGO_ICON, MANIFESTED, MAX_SP_STEPS, MODULE_ID, epMaxOf, isAwakened, isManifestedItem, kindOf, kindsOf, mysteryOf, rankOf,
+  AWAKENED, EGO_ICON, MANIFESTED, MAX_SP_STEPS, MODULE_ID, diceLabel, epMaxOf, isAwakened, isManifestedItem, kindOf, kindsOf, mysteryOf, rankOf,
   spCostOf, spSteps, t,
 } from "./common.js";
 
@@ -29,15 +29,11 @@ function title(root, text) {
   if (h) h.textContent = text;
 }
 
-function readout(label, value) {
-  return `<div class="resource"><label>${label}</label><input class="disabled" type="text" value="${esc(value)}" readonly></div>`;
-}
+// Explanations live in hover hints on the labels, the way the system's own sheets do it.
+const label = (text, hintKey) => `<label${hintKey ? ` data-tooltip="${esc(t(`Hint.${hintKey}`))}"` : ""}>${text}</label>`;
 
-function diceText(item, type) {
-  const r = rankOf(item);
-  const a = AWAKENED[type];
-  if (a.die === "attack") return t("DiceAttack", { sides: a.sides });
-  return t(a.die === "block" ? "DiceBlock" : "DiceEvade", { sides: a.sides, power: a.power(r) });
+function readout(text, value, hintKey) {
+  return `<div class="resource">${label(text, hintKey)}<input class="disabled" type="text" value="${esc(value)}" readonly></div>`;
 }
 
 function awakenedTab(app, root, item) {
@@ -53,23 +49,20 @@ function awakenedTab(app, root, item) {
   const isAttack = AWAKENED[type].die === "attack";
   tab.innerHTML = `<div class="pmc-mystery-form">
     <div class="resource-header">
-      ${readout(t("MysteryRank"), rankOf(item))}
-      <div class="resource"><label>${t("SpCost")}</label>
+      ${readout(t("Dice"), diceLabel(item), "Dice")}
+      ${readout(t("MysteryRank"), rankOf(item), "Rank")}
+      <div class="resource">${label(t("SpCost"), "SpCost")}
         <div class="pmc-sp-step"><button type="button" data-step="-1" ${editable && steps > 0 ? "" : "disabled"} aria-label="${t("LessSp")}">−</button>
         <input class="disabled" type="text" value="${spCostOf(item)}" readonly><button type="button" data-step="1" ${editable && steps < MAX_SP_STEPS ? "" : "disabled"} aria-label="${t("MoreSp")}">+</button></div></div>
-      ${readout(t("EP"), epMaxOf(item))}
+      ${readout(t("EP"), epMaxOf(item), "AwakenedEp")}
     </div>
-    <p class="pmc-mystery-note">${t("SpNote", { rank: rankOf(item) })}</p>
     <div class="resource-list">
       <div class="resource"><label>${t("MysteryType")}</label><select data-field="type" ${editable ? "" : "disabled"}>
         ${TYPES.map((k) => `<option value="${k}" ${k === type ? "selected" : ""}>${t(`Type.${k}`)}</option>`).join("")}</select></div>
-      <div class="resource"><label>${t("Dice")}</label><span class="pmc-readout">${diceText(item, type)}</span></div>
-      ${type === "mass" ? `<div class="resource"><label>${t("Targets")}</label><span class="pmc-readout">${t("MassTargets", { n: rankOf(item) })}</span></div>` : ""}
+      ${type === "mass" ? `<div class="resource">${label(t("Targets"), "MassTargets")}<span class="pmc-readout">${t("MassTargets", { n: rankOf(item) })}</span></div>` : ""}
       ${isAttack ? `<div class="resource"><label>${t("DamageType")}</label><select data-field="damageType" ${editable ? "" : "disabled"}>
-        ${DAMAGE.map((k) => `<option value="${k}" ${k === (m.damageType ?? "weapon") ? "selected" : ""}>${t(`Damage.${k}`)}</option>`).join("")}</select></div>
-      <div class="resource"><label>${t("Range")}</label><span class="pmc-readout">${t("Squares", { n: AWAKENED[type].range })}</span></div>` : ""}
+        ${DAMAGE.map((k) => `<option value="${k}" ${k === (m.damageType ?? "weapon") ? "selected" : ""}>${t(`Damage.${k}`)}</option>`).join("")}</select></div>` : ""}
     </div>
-    ${type === "mass" ? `<p class="pmc-mystery-note">${t("MassNote")}</p>` : ""}
   </div>`;
   for (const btn of tab.querySelectorAll("[data-step]")) {
     btn.addEventListener("click", () => setMystery(item, { steps: Math.min(MAX_SP_STEPS, Math.max(0, steps + Number(btn.dataset.step))) }));
@@ -91,17 +84,15 @@ function manifestedTab(app, root, item) {
   const m = mysteryOf(item);
   const editable = app.isEditable;
   tab.innerHTML = `<div class="pmc-mystery-form">
-    <div class="resource-header">${readout(t("MysteryRank"), rankOf(item))}${readout(t("EP"), epMaxOf(item))}</div>
-    <p class="pmc-mystery-note">${t("ManifestedEpNote")}</p>
+    <div class="resource-header">${readout(t("MysteryRank"), rankOf(item), "Rank")}${readout(t("EP"), epMaxOf(item), "ManifestedEp")}</div>
     <div class="resource-list">
-      <div class="resource"><label>${t("ManifestedName")}</label><input type="text" data-field="name" value="${esc(m.name)}" placeholder="${t("Optional")}" ${editable ? "" : "disabled"}></div>
-      <div class="resource"><label>${t("ManifestedToken")}</label><span class="pmc-token-pick">
+      <div class="resource">${label(t("ManifestedName"), "ManifestedName")}<input type="text" data-field="name" value="${esc(m.name)}" ${editable ? "" : "disabled"}></div>
+      <div class="resource">${label(t("ManifestedToken"), "ManifestedToken")}<span class="pmc-token-pick">
         ${m.token ? `<img src="${esc(m.token)}" alt="">` : ""}
         <button type="button" data-action-pmc="pick" ${editable ? "" : "disabled"}>${t("ChooseImage")}</button>
         ${m.token ? `<button type="button" data-action-pmc="clear" ${editable ? "" : "disabled"} aria-label="${t("ClearImage")}"><i class="fa-solid fa-xmark"></i></button>` : ""}</span></div>
       <div class="resource"><label>${t("StatusWhileActive")}</label><span class="pmc-readout"><img src="${EGO_ICON}" alt="">${MANIFESTED}</span></div>
     </div>
-    <p class="pmc-mystery-note">${t("ManifestedNote")}</p>
   </div>`;
   tab.querySelector("[data-field=name]")?.addEventListener("change", (ev) => setMystery(item, { name: ev.target.value.trim() || null }));
   tab.querySelector("[data-action-pmc=pick]")?.addEventListener("click", () => {
@@ -124,7 +115,7 @@ function permanentSetting(app, root, item) {
   const options = ["none", "permanent", ...(item.type === "weapon" ? ["dual"] : [])];
   const row = document.createElement("div");
   row.className = "resource pmc-mystery-select";
-  row.innerHTML = `<label>${t("Mystery")}</label><select ${editable ? "" : "disabled"}>
+  row.innerHTML = `${label(t("Mystery"), `Permanent.${item.type}`)}<select ${editable ? "" : "disabled"}>
     ${options.map((k) => `<option value="${k}" ${(kind ?? "none") === k ? "selected" : ""}>${t(`Permanent.${k}`)}</option>`).join("")}</select>`;
   list.prepend(row);
   row.querySelector("select").addEventListener("change", async (ev) => {
@@ -157,8 +148,6 @@ function permanentSetting(app, root, item) {
     rankInput.readOnly = true;
     rankInput.classList.add("disabled");
   }
-  tab.querySelector(".resource-header")?.insertAdjacentHTML("afterend",
-    `<p class="pmc-mystery-note">${t(`PermanentNote.${kind === "dual" ? "dual" : item.type}`, { rank: rankOf(item), ep: epMaxOf(item) })}</p>`);
 }
 
 // Dual Weapons are one Mystery: both halves point at each other.
