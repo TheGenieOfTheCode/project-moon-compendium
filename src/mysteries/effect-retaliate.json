@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysRetaliat000",
+  "_key": "!items!pmMysRetaliat000",
+  "name": "Retaliate",
+  "type": "effect",
+  "folder": "pmMysFolderEffct",
+  "img": "systems/projectmoonttrpg/assets/icons/limbus_assets/Basic%20Effects/Power%20Up/Clash%20Power%20Up.webp",
+  "sort": 50000,
+  "system": {
+    "name": "",
+    "description": "",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 4,
+    "stackMax": 9,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "While Manifested",
+    "positive": "<p>Give the character [N] extra Counter Reactions.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[Always Active]\nrequire (\"Manifested E.G.O\") >= 1 then gain N Counter Reaction;"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "effect"
+    }
+  }
+}

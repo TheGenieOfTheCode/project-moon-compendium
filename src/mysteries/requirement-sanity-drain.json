@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysReqSanDr000",
+  "_key": "!items!pmMysReqSanDr000",
+  "name": "Sanity Drain",
+  "type": "effect",
+  "folder": "pmMysFolderReqmt",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 40000,
+  "system": {
+    "name": "",
+    "description": "<p><em>A reminder: the module lists it in chat when you Manifest. Pay or check it by hand.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 2,
+    "stackMax": 9,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": false,
+    "canNegative": true,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "Activation Requirement",
+    "positive": "",
+    "negative": "<p>If your Mystery was active at any point during a Round, the character loses [N*2] SP at the end of said Round. You cannot activate your Mystery at less than [N*2] SP.</p>",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "requirement"
+    }
+  }
+}

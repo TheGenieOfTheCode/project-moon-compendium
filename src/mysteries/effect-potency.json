@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysPotency0000",
+  "_key": "!items!pmMysPotency0000",
+  "name": "Potency+",
+  "type": "effect",
+  "folder": "pmMysFolderEffct",
+  "img": "systems/projectmoonttrpg/assets/icons/limbus_assets/Basic%20Effects/Power%20Up/Wrath%20Power%20Up.webp",
+  "sort": 70000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Not automated: apply it by hand while Manifested.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 2,
+    "stackMax": 3,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "While Manifested",
+    "positive": "<p>Apply an additional [N] of ONE CHOSEN harmful status on any Clash Result. Does not activate if the status isn't already being applied. (Harmful statuses that directly cause damage to HP, ST or Sanity: Burn, Bleed, Tremor, Rupture, etc.)</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "effect"
+    }
+  }
+}

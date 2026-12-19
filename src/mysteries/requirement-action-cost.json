@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysReqActio000",
+  "_key": "!items!pmMysReqActio000",
+  "name": "Action Cost",
+  "type": "effect",
+  "folder": "pmMysFolderReqmt",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 20000,
+  "system": {
+    "name": "",
+    "description": "<p><em>A reminder: the module lists it in chat when you Manifest. Pay or check it by hand.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 6,
+    "stackMax": 9,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": false,
+    "canNegative": true,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "Activation Requirement",
+    "positive": "",
+    "negative": "<p>Activating the Mystery costs [N] Actions. You cannot activate your Mystery if you have less than [N] Actions.</p>",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "requirement"
+    }
+  }
+}

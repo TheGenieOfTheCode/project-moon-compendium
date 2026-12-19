@@ -29,6 +29,17 @@ The rulebook's Emotion rules, automated with nothing to paste:
 
 The **Homebrew Setup** compendium has an "Emotion: How It Works" journal.
 
+### Mysteries (E.G.O)
+
+From *Maxo's Abnormal Mystery Research*, pages 10 to 13:
+
+- A **Mysteries** row on the sheet's Combat tab picks which kinds a character has: Awakened, Permanent, Manifested.
+- **Awakened**: a skill with its own dice that costs Sanity (SP) instead of Light. Set its type and SP cost on its Mystery tab; the EP follows.
+- **Permanent**: any weapon, outfit or tool can be a Permanent Mystery, or two weapons a Dual Weapons pair, with the bigger EP budget.
+- **Manifested**: an augment you switch on from the sheet or the token. It adds the **Manifested E.G.O** status, can change the name and token, and turns on its Mystery Effects. Activation Requirements are chat reminders.
+
+The **Homebrew Setup** compendium has a "Mysteries: How It Works" journal.
+
 ### Boi's Homebrew (from *Boi's Homebrew Effects List*)
 
 | Item | Type | What it does |

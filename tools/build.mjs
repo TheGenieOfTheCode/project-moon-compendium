@@ -16,7 +16,7 @@ const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace
 const stats = () => ({
   coreVersion: manifest.compatibility.verified,
   systemId: "projectmoonttrpg",
-  systemVersion: "0.1.4",
+  systemVersion: "0.1.5",
   createdTime: null,
   modifiedTime: Date.now(),
   lastModifiedBy: null,

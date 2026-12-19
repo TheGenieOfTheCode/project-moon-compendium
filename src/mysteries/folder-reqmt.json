@@ -1,0 +1,12 @@
+{
+  "_id": "pmMysFolderReqmt",
+  "_key": "!folders!pmMysFolderReqmt",
+  "type": "Item",
+  "folder": "pmMysFolderMyste",
+  "name": "Activation Requirements",
+  "color": "#5b1f80",
+  "sorting": "m",
+  "description": "",
+  "sort": 300000,
+  "flags": {}
+}

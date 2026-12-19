@@ -2,10 +2,11 @@ import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm
 import { CompendiumFlags } from "/systems/projectmoonttrpg/module/homebrew/compendium/compendium-flags.js";
 import { alliesOf, pickAlly } from "./ally-picker.js";
 import { registerEmotion } from "./emotion/index.js";
+import { registerMysteries } from "./mysteries/index.js";
 
 export const MODULE_ID = "project-moon-compendium";
-// Packs whose items keep official names and should win over the system's copies.
-const OVERRIDE_PACKS = [`${MODULE_ID}.official-automated`, `${MODULE_ID}.emotion`];
+// Packs whose items should win over the system's same-name copies, and whose statuses are looked up by name.
+const OVERRIDE_PACKS = [`${MODULE_ID}.official-automated`, `${MODULE_ID}.emotion`, `${MODULE_ID}.mysteries`];
 
 // `proc "Give Ally: (2) Strength, (2) Endurance next round"` from any Easy Effects script;
 // "Give Self Or Ally:" also offers the giver. Easy Effects can't list characters, so the
@@ -25,6 +26,7 @@ Hooks.once("ready", async () => {
 });
 
 registerEmotion();
+registerMysteries();
 
 Hooks.on("pmttrpg.procTriggered", (payload) => {
   void onProcTriggered(payload);

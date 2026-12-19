@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysReqRevTh000",
+  "_key": "!items!pmMysReqRevTh000",
+  "name": "Reverse Threshold",
+  "type": "effect",
+  "folder": "pmMysFolderReqmt",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 60000,
+  "system": {
+    "name": "",
+    "description": "<p><em>A reminder: the module lists it in chat when you Manifest. Pay or check it by hand.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 2,
+    "stackMax": 4,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": false,
+    "canNegative": true,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "Activation Requirement",
+    "positive": "",
+    "negative": "<p>You can only activate your Mystery when the character's HP is above [N*20]% (rounded down). If you fall below that threshold while your Mystery is active, it deactivates.</p>",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "requirement"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysIntensit000",
+  "_key": "!items!pmMysIntensit000",
+  "name": "Intensity+",
+  "type": "effect",
+  "folder": "pmMysFolderEffct",
+  "img": "systems/projectmoonttrpg/assets/icons/limbus_assets/Basic%20Effects/Power%20Up/Gloom%20Power%20Up.webp",
+  "sort": 80000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Not automated: apply it by hand while Manifested.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 2,
+    "stackMax": 3,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "While Manifested",
+    "positive": "<p>Apply an additional [N] of ONE CHOSEN resource status on any Clash Result. Does not activate if the status isn't already being applied. (Resource statuses that get spent or work like conditionals: Charge, Smoke, Combo, Poise, etc.)</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "effect"
+    }
+  }
+}

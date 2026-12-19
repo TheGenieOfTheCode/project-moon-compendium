@@ -1,0 +1,47 @@
+{
+ "_id": "pmMysStatusManif",
+ "_key": "!items!pmMysStatusManif",
+ "name": "Manifested E.G.O",
+ "type": "status",
+ "folder": "pmMysFolderMyste",
+ "img": "modules/project-moon-compendium/icons/manifested-ego.png",
+ "sort": 100000,
+ "system": {
+  "name": "",
+  "description": "<p>This User has Manifested their EGO.</p>",
+  "slug": "",
+  "homebrewDependencies": [],
+  "subtype": "regular",
+  "subsubtype": "regular",
+  "homebrew": {
+   "author": "",
+   "source": "Maxo's Abnormal Mystery Research"
+  },
+  "stacks": 1,
+  "stackMax": 1,
+  "priority": 0,
+  "pending": false,
+  "arrival": "",
+  "shelved": false,
+  "origin": "",
+  "showHoverDetails": true,
+  "proc": {
+   "turnStart": false,
+   "startOfRound": false,
+   "endOfRound": false,
+   "actionOrReaction": false,
+   "attackerBurst": false,
+   "onHitWhenActorHas": false,
+   "onHitWhenTargetHas": false,
+   "alwaysActive": false,
+   "skillEffect": false
+  },
+  "customNotes": "",
+  "easyEffects": ""
+ },
+ "effects": [],
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}

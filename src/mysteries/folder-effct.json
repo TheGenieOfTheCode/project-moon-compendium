@@ -1,0 +1,12 @@
+{
+  "_id": "pmMysFolderEffct",
+  "_key": "!folders!pmMysFolderEffct",
+  "type": "Item",
+  "folder": "pmMysFolderMyste",
+  "name": "Mystery Effects",
+  "color": "#5b1f80",
+  "sorting": "m",
+  "description": "",
+  "sort": 200000,
+  "flags": {}
+}

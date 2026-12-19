@@ -61,3 +61,27 @@
 .pmc-techniques .pmc-step .pmc-n { min-width: 14px; text-align: center; }
 .pmc-techniques .pmc-total { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; }
 .pmc-techniques .pmc-total b { color: #e8c57a; }
+
+.pmc-mystery-kinds .pmc-kind-boxes { display: inline-flex; gap: 10px; align-items: center; }
+.pmc-mystery-kinds .pmc-kind-boxes label { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; }
+.pmc-mystery-kinds .pmc-kind-boxes input { margin: 0; }
+.pmc-manifest-btn.active { outline: 1px solid rgba(196, 150, 230, .8); background: rgba(91, 31, 128, .45); }
+.pmc-ego-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 3px; margin-left: 8px; border-radius: 10px; background: rgba(91, 31, 128, .55); border: 1px solid rgba(196, 150, 230, .6); color: #f1e2ff; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.pmc-ego-tag img { width: 16px; height: 16px; border: 0; }
+.pmc-mystery-dice { margin-left: 6px; }
+.pmc-manifest-switch img, #token-hud .pmc-hud-manifest img { width: 22px; height: 22px; border: 0; }
+#token-hud .pmc-hud-manifest img { width: 28px; height: 28px; }
+#token-hud .pmc-hud-manifest.active { box-shadow: 0 0 6px 2px rgba(196, 150, 230, .9); }
+.application .pmc-mystery-note { font-size: 13px; opacity: .85; margin: 6px 8px 10px; font-family: "Alegreya", serif; line-height: 1.35; }
+.pmc-mystery-form .pmc-readout { font-size: 14px; font-family: "Alegreya", serif; text-align: right; display: inline-flex; align-items: center; gap: 6px; }
+.pmc-mystery-form .pmc-readout img { width: 24px; height: 24px; border: 0; }
+.pmc-sp-step { display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.pmc-sp-step button { width: 24px; height: 24px; min-height: 0; padding: 0; line-height: 20px; flex: none; }
+.pmc-sp-step input { width: 64px; text-align: center; }
+.pmc-token-pick { display: inline-flex; align-items: center; gap: 8px; }
+.pmc-token-pick img { width: 40px; height: 40px; border: 1px solid rgba(243, 194, 103, .4); border-radius: 4px; background: rgba(0, 0, 0, .3); }
+.pmc-mystery-msg { display: flex; gap: 8px; align-items: flex-start; }
+.pmc-mystery-msg img { width: 32px; height: 32px; border: 0; flex: none; }
+.pmc-mystery-msg p { margin: 0 0 4px; }
+.pmc-inline-icon { width: 18px; height: 18px; border: 0; vertical-align: middle; }
+.pmc-locked { opacity: .45; }

@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysRaiseAtk000",
+  "_key": "!items!pmMysRaiseAtk000",
+  "name": "Raise Attack",
+  "type": "effect",
+  "folder": "pmMysFolderEffct",
+  "img": "systems/projectmoonttrpg/assets/icons/limbus_assets/Basic%20Effects/Power%20Up/Attack%20Power%20Up.webp",
+  "sort": 10000,
+  "system": {
+    "name": "",
+    "description": "",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 6,
+    "stackMax": 9,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "While Manifested",
+    "positive": "<p>Increases the character's Attack Modifier by [N].</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": "[Always Active]\nrequire (\"Manifested E.G.O\") >= 1 then power up attack N;"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "effect"
+    }
+  }
+}

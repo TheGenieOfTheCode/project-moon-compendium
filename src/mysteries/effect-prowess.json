@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysProwess0000",
+  "_key": "!items!pmMysProwess0000",
+  "name": "Prowess",
+  "type": "effect",
+  "folder": "pmMysFolderEffct",
+  "img": "systems/projectmoonttrpg/assets/icons/limbus_assets/Basic%20Effects/Power%20Up/Base%20Power%20Up.webp",
+  "sort": 60000,
+  "system": {
+    "name": "",
+    "description": "<p><em>Not automated: apply it by hand while Manifested.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 8,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": true,
+    "canNegative": false,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "While Manifested",
+    "positive": "<p>For every 3 points of difference in your favor between this character's and the Target's ((Current Speed + Haste) - Bind), gain 1 Dice Power in a Clash, up to 3.</p>",
+    "negative": "",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "effect"
+    }
+  }
+}

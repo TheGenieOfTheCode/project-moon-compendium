@@ -1,0 +1,57 @@
+{
+  "_id": "pmMysReqDelay000",
+  "_key": "!items!pmMysReqDelay000",
+  "name": "Delay Activation",
+  "type": "effect",
+  "folder": "pmMysFolderReqmt",
+  "img": "systems/projectmoonttrpg/assets/icons/Statuses/Unlock.webp",
+  "sort": 70000,
+  "system": {
+    "name": "",
+    "description": "<p><em>A reminder: the module lists it in chat when you Manifest. Pay or check it by hand.</em></p>",
+    "slug": "",
+    "homebrewDependencies": [],
+    "subtype": "regular",
+    "subsubtype": "regular",
+    "homebrew": {
+      "author": "",
+      "source": "Maxo's Abnormal Mystery Research"
+    },
+    "cost": 8,
+    "stackMax": 1,
+    "appliesTo": "augment",
+    "subtypeWhitelist": [
+      "maxo_mystery"
+    ],
+    "subsubtypeWhitelist": [
+      "regular"
+    ],
+    "canPositive": false,
+    "canNegative": true,
+    "procOn": "alwaysActive",
+    "procResult": "none",
+    "procResultLocked": false,
+    "procChoice": "none",
+    "procChoiceLocked": false,
+    "procStat": "any",
+    "procDice": "any",
+    "procAction": "any",
+    "procCondition": "Activation Requirement",
+    "positive": "",
+    "negative": "<p>The character forfeits all of their Reactions for this Turn. You can't activate your Mystery if the character has already used a Reaction this turn. Instead of immediately becoming active, your Mystery activates at the start of your Next Turn.</p>",
+    "macro": {
+      "uuid": ""
+    },
+    "customNotes": "",
+    "easyEffects": ""
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "project-moon-compendium": {
+      "mysteryEffect": "requirement"
+    }
+  }
+}

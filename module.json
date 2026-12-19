@@ -75,6 +75,17 @@
       }
     },
     {
+      "name": "mysteries",
+      "label": "Mysteries (E.G.O)",
+      "path": "packs/mysteries",
+      "type": "Item",
+      "system": "projectmoonttrpg",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "name": "guides",
       "label": "Homebrew Setup",
       "path": "packs/guides",
