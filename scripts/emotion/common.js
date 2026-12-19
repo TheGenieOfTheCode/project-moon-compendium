@@ -4,6 +4,7 @@ import { itemIsLoadoutActive } from "/systems/projectmoonttrpg/module/easy-effec
 export const MODULE_ID = "project-moon-compendium";
 export const EMOTION = "Emotion";
 export const EMOTION_ICON = `modules/${MODULE_ID}/icons/emotion.webp`;
+export const FERVOR = "Fervor";
 export const DISPOSITIONS = ["Anxious", "Focused", "Generous", "Gloomy", "Masochistic", "Possessive", "Protective", "Tenacious", "Wrathful", "Vengeful"];
 export const MARKS = ["Mark [Aid]", "Mark [Analysis]", "Mark [Assassination]", "Mark [Encirclement]", "Mark [Exploitation]", "Mark [Fanaticism]", "Mark [Subjugation]", "Mark [Tending]"];
 

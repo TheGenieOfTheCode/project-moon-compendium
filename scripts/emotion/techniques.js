@@ -1,7 +1,7 @@
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
 import { stampEffectEasyEffects } from "/systems/projectmoonttrpg/module/easy-effects/sync-from-effects.js";
 import {
-  EMOTION_ICON, MODULE_ID, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive, getEmotion,
+  EMOTION_ICON, FERVOR, MODULE_ID, canHaveEmotion, changeEmotion, dispositionState, eeGet, eePatch, emotionActive, getEmotion,
   hasAugmentEffect, isImpassioned, isMarked, postEmotionMessage, t,
 } from "./common.js";
 import { emotionLevelCost, changeDisposition } from "./panel.js";
@@ -170,6 +170,7 @@ async function emotionLevel(actor, { asAction = false } = {}) {
   await runAsOwnerOrGM(actor, "recoverPool", { noun: "light", amount: 1 });
   const uses = (eeGet(actor, "emotion_level_uses") ?? 0) + 1;
   await eePatch(actor, { emotion_level_uses: uses });
+  if (hasAugmentEffect(actor, FERVOR)) await runAsOwnerOrGM(actor, "setStatusStacks", { statusName: FERVOR, amount: Math.min(uses, 3) });
   await postEmotionMessage(actor, 0, [t(asAction ? "EmotionLevelAction" : "EmotionLevelDone", { uses })]);
 }
 
@@ -210,7 +211,8 @@ async function useAsAction(actor) {
     <div class="ammo-choice-list pmc-tech-list">${rows}</div><div class="pmc-total"><span>${t("UsesAction")}</span></div></div>`;
 
   const onPick = async (pick) => {
-    if (!pick) return;
+    // DialogV2 hands back the button's action name when its callback returns nothing.
+    if (!pick || typeof pick !== "object") return;
     if (pick.meditation) {
       await actor.addStatusStacks("Staggered", 1);
       await changeEmotion(actor, 8, [t("MeditationReason")]);
@@ -259,6 +261,7 @@ async function useAsAction(actor) {
       row.querySelector("input").disabled = tooMuch;
     }
     el.querySelectorAll(".pmc-tech-row").forEach((r) => r.classList.toggle("pmc-on", r.querySelector("input").checked));
+    el.querySelector("button[data-action=use]").disabled = !el.querySelector("input[name=pmcAction]:checked:not(:disabled)");
   };
   el.addEventListener("change", refresh);
   bindSteppers(el, list, refresh);

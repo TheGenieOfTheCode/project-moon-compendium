@@ -43,7 +43,7 @@
       "uuid": ""
     },
     "customNotes": "",
-    "easyEffects": "[On Clash Start with CHOICE]\nrequire hasFlag \"emotion_level_uses\" self == 1 then power up CHOICE (min(self.flag.emotion_level_uses, 3));"
+    "easyEffects": "[On Clash Start with CHOICE]\nrequire (Fervor) >= 1 then power up CHOICE (Fervor);"
   },
   "effects": [],
   "ownership": {

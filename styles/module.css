@@ -55,6 +55,7 @@
 .pmc-techniques .pmc-tech-text { font-size: 11px; opacity: .8; margin-top: 2px; overflow-wrap: anywhere; }
 .pmc-techniques .pmc-tech-row.pmc-on { outline: 1px solid rgba(245, 193, 90, .55); background: rgba(245, 193, 90, .12); }
 .pmc-techniques .pmc-tech-row.pmc-off { opacity: .42; }
+.application:has(.pmc-actions-list) .form-footer button:disabled { opacity: .5; cursor: not-allowed; }
 .pmc-techniques .pmc-step { display: inline-flex; align-items: center; gap: 2px; }
 .pmc-techniques .pmc-step button { width: 20px; height: 20px; min-height: 0; line-height: 16px; padding: 0; font-size: 12px; flex: none; }
 .pmc-techniques .pmc-step .pmc-n { min-width: 14px; text-align: center; }

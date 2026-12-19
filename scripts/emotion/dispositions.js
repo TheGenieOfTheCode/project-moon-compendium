@@ -1,7 +1,7 @@
 import { runAsOwnerOrGM } from "/systems/projectmoonttrpg/module/easy-effects/gm-route.js";
 import { alliesOf, sideOf } from "../ally-picker.js";
 import {
-  DISPOSITIONS, EMOTION, EMOTION_FLAGS, EMOTION_ICON, MODULE_ID, canHaveEmotion, dispositionState, eePatch, emotionActive, hasAugmentEffect,
+  DISPOSITIONS, EMOTION, EMOTION_FLAGS, EMOTION_ICON, FERVOR, MODULE_ID, canHaveEmotion, dispositionState, eePatch, emotionActive, hasAugmentEffect,
   holds, isImpassioned, t,
 } from "./common.js";
 
@@ -35,7 +35,7 @@ export async function setDisposition(actor, state) {
 }
 
 export async function clearEmotion(actor) {
-  for (const name of [EMOTION, ...DISPOSITIONS]) {
+  for (const name of [EMOTION, FERVOR, ...DISPOSITIONS]) {
     if (actor.getStatusStacks(name) > 0) await runAsOwnerOrGM(actor, "setStatusStacks", { statusName: name, amount: 0 });
   }
   await eePatch(actor, {}, EMOTION_FLAGS);

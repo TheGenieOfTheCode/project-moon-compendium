@@ -27,6 +27,30 @@ export function registerEngine() {
   });
 
   Hooks.on("pmttrpg.endOfRound", ({ actor } = {}) => { void onRoundEnd(actor); });
+
+  // Since system 0.1.5 the Assist action and tool use name their target, so these gains no longer need a button.
+  Hooks.on("pmttrpg.actionDeclared", (declaration) => {
+    if (declaration?.kind === "assist") void onHelpedAlly(declaration.actor, declaration.target, "assist");
+  });
+  Hooks.on("pmttrpg.toolUsed", ({ actor, target } = {}) => { void onHelpedAlly(actor, target, "item"); });
+}
+
+async function onHelpedAlly(actor, target, how) {
+  if (!emotionActive() || !actor || !target || target.uuid === actor.uuid || !canHaveEmotion(actor)) return;
+  if (sideOf(actor) == null || sideOf(actor) !== sideOf(target)) return;
+  const s = dispositionState(actor);
+  if (!s) return;
+  const reasons = [];
+  let delta = 0;
+  if (holds(s, "Generous")) {
+    delta += 2;
+    reasons.push(t(how === "assist" ? "R.GenerousAssist" : "R.GenerousItem", { name: target.name }));
+  }
+  if (how === "item" && holds(s, "Possessive") && s.bond && fromUuidSync(s.bond)?.id === target.id) {
+    delta += 1;
+    reasons.push(t("R.PossessiveItem", { name: target.name }));
+  }
+  if (delta) await changeEmotion(actor, delta, reasons);
 }
 
 const clashStateFor = (attacker, defender) => game.messages.contents.findLast((m) => {

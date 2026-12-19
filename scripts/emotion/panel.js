@@ -9,9 +9,9 @@ import { setDisposition } from "./dispositions.js";
 // Gains the system can't see, per Disposition: [key, amount, refunds a clash loss].
 const MANUAL_GAINS = {
   Anxious: [["ConvertedBlock", 2, true]],
-  Generous: [["Assisted", 2], ["ItemOnAlly", 2], ["EffectOnAlly", 2]],
+  Generous: [["EffectOnAlly", 2]],
   Masochistic: [["Limb", 5]],
-  Possessive: [["BondItem", 1]],
+  Possessive: [["BondEffect", 1]],
   Vengeful: [["FreeAttack", 1, true]],
 };
 

@@ -1,0 +1,46 @@
+{
+ "_id": "pmEmoStatusFervr",
+ "_key": "!items!pmEmoStatusFervr",
+ "name": "Fervor",
+ "type": "status",
+ "folder": "pmEmoFolderEmoti",
+ "img": "systems/projectmoonttrpg/assets/icons/limbus_assets/Basic%20Effects/Power%20Up/Wrath%20Power%20Up.webp",
+ "sort": 200000,
+ "system": {
+  "name": "",
+  "description": "<p>Dice Power Up from the Fervor augment: +1 for every time this character used Emotion Level this combat (max 3). Added for you when Emotion Level is used. Cleared at the end of combat.</p>",
+  "slug": "",
+  "homebrewDependencies": [],
+  "subtype": "regular",
+  "subsubtype": "regular",
+  "homebrew": {
+   "author": "",
+   "source": "Community Rules: Advanced Rule Emotion"
+  },
+  "stacks": 1,
+  "stackMax": 3,
+  "priority": 0,
+  "pending": false,
+  "arrival": "",
+  "shelved": false,
+  "origin": "",
+  "proc": {
+   "turnStart": false,
+   "startOfRound": false,
+   "endOfRound": false,
+   "actionOrReaction": false,
+   "attackerBurst": false,
+   "onHitWhenActorHas": false,
+   "onHitWhenTargetHas": false,
+   "alwaysActive": false,
+   "skillEffect": false
+  },
+  "customNotes": "",
+  "easyEffects": ""
+ },
+ "effects": [],
+ "ownership": {
+  "default": 0
+ },
+ "flags": {}
+}
