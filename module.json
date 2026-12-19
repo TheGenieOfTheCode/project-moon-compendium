@@ -1,8 +1,8 @@
 {
   "id": "project-moon-compendium",
   "title": "Genie's Project Moon Compendium",
-  "description": "Homebrew and automated official effects for the Project Moon TTRPG system, built with the system's own Easy Effects: the Advanced Rule Emotion (Dispositions, Techniques), Vengeance's Mark from Boi's Homebrew, and automated official ally effects.",
-  "version": "0.2.1",
+  "description": "Homebrew and automated official effects for the Project Moon TTRPG system, built with the system's own Easy Effects: the Advanced Rule Emotion (Dispositions, Techniques), Mysteries (E.G.O) from Maxo's Abnormal Mystery Research, Vengeance's Mark from Boi's Homebrew, and automated official ally effects.",
+  "version": "0.3.0",
   "authors": [
     {
       "name": "TheGenieOfTheCode"
